@@ -267,59 +267,59 @@ export default function KiboExperience() {
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a href="#top" className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center border border-[#A87C4F] font-display text-lg font-medium text-[#F4F0E8]">
+          <a href="#top" className="flex shrink-0 items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#A87C4F] font-display text-lg font-medium text-[#F4F0E8]">
               K
             </span>
             <div className="leading-none">
-              <span className="block font-display text-lg tracking-[0.18em] text-[#F4F0E8] uppercase">
+              <span className="block whitespace-nowrap font-display text-base tracking-[0.15em] text-[#F4F0E8] uppercase xl:text-lg">
                 Kibo Residences
               </span>
-              <span className="font-mono-tabular block text-[9px] tracking-[0.26em] text-[#A87C4F] uppercase">
+              <span className="font-mono-tabular mt-0.5 block whitespace-nowrap text-[8px] tracking-[0.2em] text-[#A87C4F] uppercase xl:text-[9px]">
                 Nairobi · Architectural Living
               </span>
             </div>
           </a>
 
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
             <a
               href="#explorer"
-              className="font-mono-tabular text-[11px] tracking-[0.2em] text-[#D8D2C7] uppercase transition hover:text-[#C89763]"
+              className="whitespace-nowrap font-mono-tabular text-[10px] tracking-[0.15em] text-[#D8D2C7] uppercase transition hover:text-[#C89763] xl:text-[11px]"
             >
               3D Tower
             </a>
             <a
               href="#residences"
-              className="font-mono-tabular text-[11px] tracking-[0.2em] text-[#D8D2C7] uppercase transition hover:text-[#C89763]"
+              className="whitespace-nowrap font-mono-tabular text-[10px] tracking-[0.15em] text-[#D8D2C7] uppercase transition hover:text-[#C89763] xl:text-[11px]"
             >
               Residences
             </a>
             <a
               href="#calculator"
-              className="font-mono-tabular text-[11px] tracking-[0.2em] text-[#D8D2C7] uppercase transition hover:text-[#C89763]"
+              className="whitespace-nowrap font-mono-tabular text-[10px] tracking-[0.15em] text-[#D8D2C7] uppercase transition hover:text-[#C89763] xl:text-[11px]"
             >
               Payment Plan
             </a>
             <Link
               href="/admin"
-              className="font-mono-tabular text-[11px] tracking-[0.2em] text-[#A59E92] uppercase transition hover:text-[#F4F0E8]"
+              className="whitespace-nowrap font-mono-tabular text-[10px] tracking-[0.15em] text-[#A59E92] uppercase transition hover:text-[#F4F0E8] xl:text-[11px]"
             >
               Ops CRM
             </Link>
           </nav>
 
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
             <button
               type="button"
               onClick={() => setConciergeOpen(true)}
-              className="flex cursor-pointer items-center gap-2 border border-[#A87C4F]/60 bg-[#121211]/70 px-3.5 py-2 font-mono-tabular text-[10px] tracking-[0.18em] text-[#C89763] uppercase transition hover:bg-[#A87C4F] hover:text-[#121211]"
+              className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-[#A87C4F]/60 bg-[#121211]/70 px-3 py-2 font-mono-tabular text-[10px] tracking-[0.14em] text-[#C89763] uppercase transition hover:bg-[#A87C4F] hover:text-[#121211]"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
               AI Concierge
             </button>
             <a
               href="#viewing"
-              className="bg-[#F4F0E8] px-4 py-2 font-mono-tabular text-[10px] font-medium tracking-[0.18em] text-[#121211] uppercase transition hover:bg-[#C89763]"
+              className="whitespace-nowrap bg-[#F4F0E8] px-3.5 py-2 font-mono-tabular text-[10px] font-medium tracking-[0.14em] text-[#121211] uppercase transition hover:bg-[#C89763]"
             >
               Book Viewing
             </a>
@@ -638,7 +638,7 @@ export default function KiboExperience() {
                     <span className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
                       Floor Plate · Yield
                     </span>
-                    <span className="font-mono-tabular mt-1 block text-lg font-medium text-[#F4F0E8]">
+                    <span className="font-mono-tabular mt-1 block whitespace-nowrap text-base font-medium text-[#F4F0E8]">
                       {activeTierObj.areaSqm}
                     </span>
                     <span className="font-mono-tabular text-[11px] text-[#A87C4F]">

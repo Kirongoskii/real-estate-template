@@ -116,7 +116,7 @@ export default function ResidenceExplorer3D({
     scene.fog = new THREE.FogExp2(0x121211, 0.022);
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(10.5, 8.2, 10.5);
+    camera.position.set(14.6, 9.8, 14.6);
 
     const ambientLight = new THREE.AmbientLight(0xf6efe4, 0.85);
     scene.add(ambientLight);
@@ -447,7 +447,7 @@ export default function ResidenceExplorer3D({
     window.addEventListener("resize", onResize);
 
     const currentCamTarget = new THREE.Vector3(0, 5.5, 0);
-    const desiredCamPos = new THREE.Vector3(10.5, 8.2, 10.5);
+    const desiredCamPos = new THREE.Vector3(14.6, 9.8, 14.6);
     const desiredTarget = new THREE.Vector3(0, 5.5, 0);
     let animId = 0;
     const clock = new THREE.Clock();

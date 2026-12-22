@@ -60,8 +60,8 @@ export const RESIDENCE_TIERS: ResidenceTier[] = [
       "Dual kitchens (show kitchen + heavy prep kitchen)",
       "Self-contained 2-room DSQ & 4 covered EV bays",
     ],
-    cameraPos: [10.5, 4.2, 10.8],
-    cameraTarget: [0, 1.1, 0],
+    cameraPos: [13.5, 6.2, 13.8],
+    cameraTarget: [0, 2.8, 0],
   },
   {
     id: "Mid-Rise 2BR Suites",
@@ -80,8 +80,8 @@ export const RESIDENCE_TIERS: ResidenceTier[] = [
       "0% developer payment plan across 24 months",
       "High corporate expatriate & diplomatic rental demand",
     ],
-    cameraPos: [9.8, 6.2, 9.6],
-    cameraTarget: [0, 3.6, 0],
+    cameraPos: [14.2, 8.2, 14.2],
+    cameraTarget: [0, 4.6, 0],
   },
   {
     id: "Sky 3BR Residences",
@@ -100,8 +100,8 @@ export const RESIDENCE_TIERS: ResidenceTier[] = [
       "Honed travertine living expanses & European oak bedrooms",
       "Dedicated wine & utility pantry plus en-suite DSQ",
     ],
-    cameraPos: [9.6, 9.0, 9.4],
-    cameraTarget: [0, 6.5, 0],
+    cameraPos: [14.6, 9.8, 14.6],
+    cameraTarget: [0, 5.4, 0],
   },
   {
     id: "Duplex Penthouse",
@@ -120,8 +120,8 @@ export const RESIDENCE_TIERS: ResidenceTier[] = [
       "Private landscaped sky terrace & heated plunge pool",
       "3 private EV bays, concierge valet & direct heli-transfer pad access",
     ],
-    cameraPos: [8.8, 12.2, 8.8],
-    cameraTarget: [0, 9.4, 0],
+    cameraPos: [13.6, 12.4, 13.6],
+    cameraTarget: [0, 7.2, 0],
   },
 ];
 
