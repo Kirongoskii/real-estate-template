@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --basalt: #121211;
+  --basalt-elevated: #1A1917;
+  --limestone: #F4F0E8;
+  --limestone-deep: #E8E1D3;
+  --bronze: #A87C4F;
+  --bronze-bright: #C89763;
+  --ink: #171614;
+  --muted-dark: #A59E92;
+  --muted-light: #635C52;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--basalt);
+    color: var(--limestone);
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    background-color: var(--basalt);
+    color: var(--limestone);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes bronzePulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 26s ease-in-out infinite !important;
+}
+
+.animate-marquee {
+  animation: marqueeScroll 34s linear infinite !important;
+}
+
+.animate-float {
+  animation: subtleFloat 5s ease-in-out infinite !important;
+}
+
+.animate-bronze-pulse {
+  animation: bronzePulse 2.8s ease-in-out infinite !important;
+}
+
+input[type="range"].kibo-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(18, 18, 17, 0.22);
+  outline: none;
+}
+
+input[type="range"].kibo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #A87C4F;
+  border: 2px solid #121211;
+  cursor: pointer;
+}
+
+input[type="range"].kibo-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #A87C4F;
+  border: 2px solid #121211;
+  border-radius: 0;
+  cursor: pointer;
+}

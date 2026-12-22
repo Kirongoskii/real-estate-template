@@ -1,0 +1,105 @@
+{
+  "name": "Kibo Residences — Private Viewing & Off-Plan Intake Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "kibo-realestate-viewing",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-kibo-viewing",
+      "name": "Kibo Viewing Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json.body || $input.first().json;\nreturn [{ json: { ref_code: d.ref_code || 'KBO-NEW', client_name: d.client_name, phone: d.phone, email: d.email, residence_tier: d.residence_tier, listing_name: d.listing_name, preferred_date: d.preferred_date, preferred_slot: d.preferred_slot, budget_ksh: Number(d.budget_ksh || 0).toLocaleString('en-KE'), financing_type: d.financing_type, notes: d.notes || 'None', subject: `New Private Viewing [${d.ref_code || 'KBO'}] — ${d.client_name} (${d.residence_tier})` } }];"
+      },
+      "id": "format-viewing-brief",
+      "name": "Format Viewing Dossier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "sales@kiboresidences.co.ke",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "=New Kibo Residences Private Viewing Request\\n\\nReference: {{ $json.ref_code }}\\nClient: {{ $json.client_name }}\\nPhone: {{ $json.phone }}\\nEmail: {{ $json.email }}\\nResidence Tier: {{ $json.residence_tier }}\\nListing: {{ $json.listing_name }}\\nPreferred Tour: {{ $json.preferred_date }} at {{ $json.preferred_slot }}\\nBudget: KSh {{ $json.budget_ksh }}\\nFinancing: {{ $json.financing_type }}\\nNotes: {{ $json.notes }}",
+        "options": {}
+      },
+      "id": "send-gmail-alert",
+      "name": "Gmail Sales Director Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, ref: $json.ref_code } }}",
+        "options": {}
+      },
+      "id": "respond-webhook",
+      "name": "Respond to Website",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        980,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Kibo Viewing Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Viewing Dossier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Viewing Dossier": {
+      "main": [
+        [
+          {
+            "node": "Gmail Sales Director Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Sales Director Alert": {
+      "main": [
+        [
+          {
+            "node": "Respond to Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
