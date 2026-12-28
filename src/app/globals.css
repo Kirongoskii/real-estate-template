@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --basalt: #121211;
-  --basalt-elevated: #1A1917;
-  --limestone: #F4F0E8;
-  --limestone-deep: #E8E1D3;
-  --bronze: #A87C4F;
-  --bronze-bright: #C89763;
-  --ink: #171614;
-  --muted-dark: #A59E92;
-  --muted-light: #635C52;
+  --basalt: #0F1F33;
+  --basalt-elevated: #16283F;
+  --limestone: #F7F8FA;
+  --limestone-deep: #E8EDF3;
+  --bronze: #9DB8D9;
+  --bronze-bright: #C3D5EA;
+  --ink: #16283F;
+  --muted-dark: #A3B1C2;
+  --muted-light: #556274;
 }
 
 @layer base {
@@ -30,10 +30,11 @@
 
 .font-display {
   font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
 }
 
 .font-mono-tabular {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -105,16 +106,16 @@ input[type="range"].kibo-slider::-webkit-slider-thumb {
   appearance: none;
   width: 18px;
   height: 18px;
-  background: #A87C4F;
-  border: 2px solid #121211;
+  background: #9DB8D9;
+  border: 2px solid #0F1F33;
   cursor: pointer;
 }
 
 input[type="range"].kibo-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
-  background: #A87C4F;
-  border: 2px solid #121211;
+  background: #9DB8D9;
+  border: 2px solid #0F1F33;
   border-radius: 0;
   cursor: pointer;
 }

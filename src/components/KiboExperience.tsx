@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -16,7 +15,6 @@ import {
   Phone,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   X,
 } from "lucide-react";
 import {
@@ -33,19 +31,19 @@ import {
 } from "@/lib/properties";
 import AiConcierge from "@/components/AiConcierge";
 
-const ResidenceExplorer3D = dynamic(
-  () => import("@/components/ResidenceExplorer3D"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-[380px] w-full items-center justify-center border border-white/10 bg-[#171614] lg:h-[500px]">
-        <span className="font-mono-tabular text-[11px] tracking-[0.24em] text-[#A87C4F] uppercase">
-          Initialising Architectural 3D Maquette...
-        </span>
-      </div>
-    ),
-  }
-);
+const TIER_PHOTOS: Record<ResidenceTierId, string> = {
+  "Garden Townhouses": "/images/karen-villa.webp",
+  "Mid-Rise 2BR Suites": "/images/tier-suite.webp",
+  "Sky 3BR Residences": "/images/tier-sky.webp",
+  "Duplex Penthouse": "/images/tier-penthouse.webp",
+};
+
+const NAV_LINKS = [
+  { href: "#residences", label: "Homes" },
+  { href: "#explorer", label: "Kibo Tower" },
+  { href: "#amenities", label: "Amenities" },
+  { href: "#calculator", label: "Payment plans" },
+];
 
 const AMENITIES = [
   {
@@ -66,7 +64,7 @@ const AMENITIES = [
   {
     num: "04",
     title: "Diplomatic-Grade Security & EV",
-    body: "Biometric lift cores, 24/7 perimeter telemetry, visitor concierge, and dedicated EV charging bays.",
+    body: "Biometric lifts, round-the-clock security, a visitor concierge and electric car charging.",
   },
 ];
 
@@ -257,116 +255,59 @@ export default function KiboExperience() {
   }
 
   return (
-    <div className="min-h-screen bg-[#121211] text-[#F4F0E8]">
-      {/* STICKY EDITORIAL HEADER */}
+    <div className="min-h-screen bg-[#0F1F33] text-[#F7F8FA]">
       <header
-        className={`fixed top-0 right-0 left-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? "border-b border-white/10 bg-[#121211]/95 backdrop-blur-md"
-            : "border-b border-white/10 bg-gradient-to-b from-[#121211]/85 to-transparent"
+        className={`fixed top-0 right-0 left-0 z-40 transition-colors duration-300 ${
+          scrolled || mobileNavOpen
+            ? "border-b border-white/10 bg-[#0F1F33]"
+            : "border-b border-white/10 bg-gradient-to-b from-[#0F1F33]/85 to-transparent"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="#top" className="flex shrink-0 items-center gap-2.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#A87C4F] font-display text-lg font-medium text-[#F4F0E8]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#F7F8FA] font-display text-lg font-medium text-[#0F1F33]">
               K
             </span>
-            <div className="leading-none">
-              <span className="block whitespace-nowrap font-display text-base tracking-[0.15em] text-[#F4F0E8] uppercase xl:text-lg">
-                Kibo Residences
-              </span>
-              <span className="font-mono-tabular mt-0.5 block whitespace-nowrap text-[8px] tracking-[0.2em] text-[#A87C4F] uppercase xl:text-[9px]">
-                Nairobi · Architectural Living
-              </span>
-            </div>
+            <span className="whitespace-nowrap font-display text-xl tracking-[-0.01em] text-[#F7F8FA]">
+              Kibo Residences
+            </span>
           </a>
 
-          <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
-            <a
-              href="#explorer"
-              className="whitespace-nowrap font-mono-tabular text-[10px] tracking-[0.15em] text-[#D8D2C7] uppercase transition hover:text-[#C89763] xl:text-[11px]"
-            >
-              3D Tower
-            </a>
-            <a
-              href="#residences"
-              className="whitespace-nowrap font-mono-tabular text-[10px] tracking-[0.15em] text-[#D8D2C7] uppercase transition hover:text-[#C89763] xl:text-[11px]"
-            >
-              Residences
-            </a>
-            <a
-              href="#calculator"
-              className="whitespace-nowrap font-mono-tabular text-[10px] tracking-[0.15em] text-[#D8D2C7] uppercase transition hover:text-[#C89763] xl:text-[11px]"
-            >
-              Payment Plan
-            </a>
-            <Link
-              href="/admin"
-              className="whitespace-nowrap font-mono-tabular text-[10px] tracking-[0.15em] text-[#A59E92] uppercase transition hover:text-[#F4F0E8] xl:text-[11px]"
-            >
-              Ops CRM
-            </Link>
+          <nav className="hidden items-center gap-7 lg:flex">
+            {NAV_LINKS.map((l) => (
+              <a key={l.href} href={l.href} className="whitespace-nowrap text-[14px] text-[#D5DDE7] transition hover:text-[#F7F8FA]">
+                {l.label}
+              </a>
+            ))}
           </nav>
 
           <div className="hidden shrink-0 items-center gap-2 lg:flex">
-            <button
-              type="button"
-              onClick={() => setConciergeOpen(true)}
-              className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-[#A87C4F]/60 bg-[#121211]/70 px-3 py-2 font-mono-tabular text-[10px] tracking-[0.14em] text-[#C89763] uppercase transition hover:bg-[#A87C4F] hover:text-[#121211]"
-            >
-              <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              AI Concierge
-            </button>
             <a
               href="#viewing"
-              className="whitespace-nowrap bg-[#F4F0E8] px-3.5 py-2 font-mono-tabular text-[10px] font-medium tracking-[0.14em] text-[#121211] uppercase transition hover:bg-[#C89763]"
+              className="whitespace-nowrap bg-[#F7F8FA] px-4 py-2.5 text-[14px] font-medium text-[#0F1F33] transition hover:bg-[#C3D5EA]"
             >
-              Book Viewing
+              Book a viewing
             </a>
           </div>
 
           <button
             type="button"
             onClick={() => setMobileNavOpen((v) => !v)}
-            aria-label="Toggle Menu"
-            className="flex cursor-pointer items-center justify-center border border-white/20 p-2 text-[#F4F0E8] lg:hidden"
+            aria-label="Toggle menu"
+            className="flex cursor-pointer items-center justify-center border border-white/20 p-2 text-[#F7F8FA] lg:hidden"
           >
             {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
-        {/* Mobile Nav Drawer */}
         {mobileNavOpen && (
-          <div className="border-t border-white/10 bg-[#121211] px-5 py-5 lg:hidden">
+          <div className="border-t border-white/10 bg-[#0F1F33] px-5 py-5 lg:hidden">
             <div className="flex flex-col gap-4">
-              <a
-                href="#explorer"
-                onClick={() => setMobileNavOpen(false)}
-                className="font-mono-tabular text-xs tracking-[0.22em] text-[#F4F0E8] uppercase"
-              >
-                01 · 3D Tower Explorer
-              </a>
-              <a
-                href="#residences"
-                onClick={() => setMobileNavOpen(false)}
-                className="font-mono-tabular text-xs tracking-[0.22em] text-[#F4F0E8] uppercase"
-              >
-                02 · Residences Portfolio
-              </a>
-              <a
-                href="#calculator"
-                onClick={() => setMobileNavOpen(false)}
-                className="font-mono-tabular text-xs tracking-[0.22em] text-[#F4F0E8] uppercase"
-              >
-                03 · KSh Payment Calculator
-              </a>
-              <Link
-                href="/admin"
-                onClick={() => setMobileNavOpen(false)}
-                className="font-mono-tabular text-xs tracking-[0.22em] text-[#A87C4F] uppercase"
-              >
-                04 · Live Sales CRM (/admin)
-              </Link>
+              {NAV_LINKS.map((l) => (
+                <a key={l.href} href={l.href} onClick={() => setMobileNavOpen(false)} className="text-[16px] text-[#F7F8FA]">
+                  {l.label}
+                </a>
+              ))}
               <div className="grid grid-cols-2 gap-2.5 pt-2">
                 <button
                   type="button"
@@ -374,17 +315,16 @@ export default function KiboExperience() {
                     setMobileNavOpen(false);
                     setConciergeOpen(true);
                   }}
-                  className="flex cursor-pointer items-center justify-center gap-2 border border-[#A87C4F] py-2.5 font-mono-tabular text-[10px] tracking-[0.16em] text-[#C89763] uppercase"
+                  className="flex cursor-pointer items-center justify-center gap-2 border border-white/30 py-3 text-[14px] text-[#F7F8FA]"
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  AI Concierge
+                  Ask a question
                 </button>
                 <a
                   href="#viewing"
                   onClick={() => setMobileNavOpen(false)}
-                  className="flex items-center justify-center bg-[#F4F0E8] py-2.5 font-mono-tabular text-[10px] font-semibold tracking-[0.16em] text-[#121211] uppercase"
+                  className="flex items-center justify-center bg-[#F7F8FA] py-3 text-[14px] font-semibold text-[#0F1F33]"
                 >
-                  Book Viewing
+                  Book a viewing
                 </a>
               </div>
             </div>
@@ -395,7 +335,7 @@ export default function KiboExperience() {
       {/* FULL-BLEED CINEMATIC HERO — CRISPLY FRAMED AT 1024x540 & 390x844 */}
       <section
         id="top"
-        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#121211] pt-16"
+        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0F1F33] pt-16"
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
@@ -403,59 +343,48 @@ export default function KiboExperience() {
             alt="Kibo Residences monolithic limestone and glass twilight exterior in Nairobi"
             className="h-full w-full object-cover object-center animate-ken-burns"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#121211] via-[#121211]/55 to-[#121211]/45" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#121211]/85 via-[#121211]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1F33] via-[#0F1F33]/55 to-[#0F1F33]/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1F33]/85 via-[#0F1F33]/30 to-transparent" />
         </div>
 
-        {/* Center-Left Monumental Editorial Copy */}
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-6 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-3 border-l-2 border-[#A87C4F] pl-3">
-              <span className="font-mono-tabular text-[10px] tracking-[0.28em] text-[#C89763] uppercase">
-                Westlands · Karen · Lavington · Kilimani
-              </span>
-            </div>
-
-            <h1 className="font-display mt-3 text-[clamp(2.5rem,5.4vw,5.1rem)] leading-[0.94] font-light tracking-[-0.015em] text-[#F4F0E8]">
-              Monolithic Stone.
-              <br />
-              <span className="italic text-[#E4D5BC]">Nairobi</span> Elevated.
+          <div className="max-w-2xl">
+            <h1 className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.02] font-normal tracking-[-0.025em] text-[#F7F8FA]">
+              Homes built to last in Nairobi.
             </h1>
 
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#D8D2C7] sm:text-[15px]">
-              Architectural residences and private acacia-canopied villas engineered in honed
-              limestone, dark timber, and burnished bronze. From{" "}
-              <span className="font-mono-tabular text-[#F4F0E8]">KSh 18.5M</span> with 0%
-              24-month developer off-plan milestones.
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#D5DDE7] sm:text-base">
+              Apartments and villas in Westlands, Karen, Lavington and Kilimani, from{" "}
+              <span className="font-mono-tabular font-medium text-[#F7F8FA]">KSh 18.5M</span> with a 0% interest
+              24-month payment plan.
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
-                href="#explorer"
-                className="inline-flex items-center gap-2.5 bg-[#A87C4F] px-5 py-2.5 font-mono-tabular text-[11px] font-medium tracking-[0.18em] text-[#121211] uppercase transition hover:bg-[#C89763]"
+                href="#residences"
+                className="inline-flex items-center gap-2.5 bg-[#F7F8FA] px-6 py-3.5 text-[14px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA]"
               >
-                Explore 3D Tower
-                <ArrowRight className="h-3.5 w-3.5" />
+                View homes
+                <ArrowRight className="h-4 w-4" />
               </a>
               <button
                 type="button"
                 onClick={() => setConciergeOpen(true)}
-                className="inline-flex cursor-pointer items-center gap-2 border border-white/25 bg-[#121211]/55 px-5 py-2.5 font-mono-tabular text-[11px] tracking-[0.18em] text-[#F4F0E8] uppercase backdrop-blur-sm transition hover:border-[#A87C4F] hover:text-[#C89763]"
+                className="inline-flex cursor-pointer items-center py-2 text-[14px] font-medium text-[#F7F8FA] underline decoration-white/40 underline-offset-[6px] transition hover:decoration-white"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#C89763]" />
-                Ask AI Advisor
+                Ask a question
               </button>
             </div>
           </div>
         </div>
 
         {/* Integrated Bottom Quick Property Finder Strip */}
-        <div className="relative z-10 border-t border-white/15 bg-[#121211]/90 backdrop-blur-md">
+        <div className="relative z-10 border-t border-white/15 bg-[#0F1F33]/90 backdrop-blur-md">
           <div className="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-white/10 px-4 sm:grid-cols-4 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
             <div className="py-3 pr-3 sm:px-4">
               <label
                 htmlFor="hero-location"
-                className="font-mono-tabular block text-[9px] tracking-[0.24em] text-[#A87C4F] uppercase"
+                className="font-mono-tabular block text-[13px] text-[#9DB8D9] font-medium "
               >
                 Location
               </label>
@@ -463,21 +392,21 @@ export default function KiboExperience() {
                 id="hero-location"
                 value={locationFilter}
                 onChange={(e) => setLocationFilter(e.target.value)}
-                className="mt-1 w-full bg-transparent text-xs font-medium text-[#F4F0E8] focus:outline-none sm:text-sm"
+                className="mt-1 w-full bg-transparent text-xs font-medium text-[#F7F8FA] focus:outline-none sm:text-sm"
               >
-                <option value="All" className="bg-[#121211]">
-                  All Nairobi Enclaves
+                <option value="All" className="bg-[#0F1F33]">
+                  All areas
                 </option>
-                <option value="Westlands" className="bg-[#121211]">
+                <option value="Westlands" className="bg-[#0F1F33]">
                   Westlands / Riverside
                 </option>
-                <option value="Karen" className="bg-[#121211]">
+                <option value="Karen" className="bg-[#0F1F33]">
                   Karen (Mbagathi Ridge)
                 </option>
-                <option value="Lavington" className="bg-[#121211]">
+                <option value="Lavington" className="bg-[#0F1F33]">
                   Lavington
                 </option>
-                <option value="Kilimani" className="bg-[#121211]">
+                <option value="Kilimani" className="bg-[#0F1F33]">
                   Kilimani
                 </option>
               </select>
@@ -486,7 +415,7 @@ export default function KiboExperience() {
             <div className="py-3 pl-3 sm:px-4">
               <label
                 htmlFor="hero-beds"
-                className="font-mono-tabular block text-[9px] tracking-[0.24em] text-[#A87C4F] uppercase"
+                className="font-mono-tabular block text-[13px] text-[#9DB8D9] font-medium "
               >
                 Bedrooms
               </label>
@@ -494,18 +423,18 @@ export default function KiboExperience() {
                 id="hero-beds"
                 value={bedroomFilter}
                 onChange={(e) => setBedroomFilter(e.target.value)}
-                className="mt-1 w-full bg-transparent text-xs font-medium text-[#F4F0E8] focus:outline-none sm:text-sm"
+                className="mt-1 w-full bg-transparent text-xs font-medium text-[#F7F8FA] focus:outline-none sm:text-sm"
               >
-                <option value="All" className="bg-[#121211]">
+                <option value="All" className="bg-[#0F1F33]">
                   2 – 4 Bedrooms
                 </option>
-                <option value="2" className="bg-[#121211]">
+                <option value="2" className="bg-[#0F1F33]">
                   2 Bedroom Suites
                 </option>
-                <option value="3" className="bg-[#121211]">
+                <option value="3" className="bg-[#0F1F33]">
                   3 Bedroom Sky Suites
                 </option>
-                <option value="4" className="bg-[#121211]">
+                <option value="4" className="bg-[#0F1F33]">
                   4 Bedroom Villas &amp; Duplex
                 </option>
               </select>
@@ -514,7 +443,7 @@ export default function KiboExperience() {
             <div className="py-3 pr-3 sm:px-4">
               <label
                 htmlFor="hero-budget"
-                className="font-mono-tabular block text-[9px] tracking-[0.24em] text-[#A87C4F] uppercase"
+                className="font-mono-tabular block text-[13px] text-[#9DB8D9] font-medium "
               >
                 Budget (KSh)
               </label>
@@ -522,18 +451,18 @@ export default function KiboExperience() {
                 id="hero-budget"
                 value={budgetFilter}
                 onChange={(e) => setBudgetFilter(e.target.value)}
-                className="mt-1 w-full bg-transparent text-xs font-medium text-[#F4F0E8] focus:outline-none sm:text-sm"
+                className="mt-1 w-full bg-transparent text-xs font-medium text-[#F7F8FA] focus:outline-none sm:text-sm"
               >
-                <option value="All" className="bg-[#121211]">
+                <option value="All" className="bg-[#0F1F33]">
                   KSh 18M – 90M+
                 </option>
-                <option value="under30" className="bg-[#121211]">
+                <option value="under30" className="bg-[#0F1F33]">
                   Under KSh 30M
                 </option>
-                <option value="30to60" className="bg-[#121211]">
+                <option value="30to60" className="bg-[#0F1F33]">
                   KSh 30M – 60M
                 </option>
-                <option value="over60" className="bg-[#121211]">
+                <option value="over60" className="bg-[#0F1F33]">
                   Above KSh 60M
                 </option>
               </select>
@@ -542,134 +471,11 @@ export default function KiboExperience() {
             <div className="flex items-center justify-end py-2.5 pl-3 sm:pl-4">
               <a
                 href="#residences"
-                className="flex w-full items-center justify-center gap-2 bg-[#F4F0E8] px-4 py-2.5 font-mono-tabular text-[11px] font-semibold tracking-[0.18em] text-[#121211] uppercase transition hover:bg-[#C89763]"
+                className="flex w-full items-center justify-center gap-2 bg-[#F7F8FA] px-4 py-2.5 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA]"
               >
-                Explore Units ({filteredListings.length})
+                Show {filteredListings.length} homes
                 <ChevronRight className="h-3.5 w-3.5" />
               </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ARCHITECTURAL MARQUEE BAND */}
-      <div className="overflow-hidden border-y border-white/10 bg-[#171614] py-3">
-        <div className="flex w-max items-center gap-10 whitespace-nowrap animate-marquee">
-          {[0, 1].map((dup) => (
-            <div
-              key={dup}
-              className="flex items-center gap-10 font-mono-tabular text-[11px] tracking-[0.26em] text-[#A59E92] uppercase"
-            >
-              <span>Riverside Drive · Westlands</span>
-              <span className="text-[#A87C4F]">◆</span>
-              <span>Mbagathi Ridge · Karen</span>
-              <span className="text-[#A87C4F]">◆</span>
-              <span>0% 24-Month Off-Plan Payment Schedules</span>
-              <span className="text-[#A87C4F]">◆</span>
-              <span>Up to 9.4% Net Projected Nairobi Rental Yield</span>
-              <span className="text-[#A87C4F]">◆</span>
-              <span>Clean Sectional &amp; Freehold Titles</span>
-              <span className="text-[#A87C4F]">◆</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* CHAPTER 01: INTERACTIVE 3D ARCHITECTURAL TOWER & RESIDENCE EXPLORER (BASALT) */}
-      <section id="explorer" className="bg-[#121211] py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
-            <div>
-              <span className="font-mono-tabular text-[11px] tracking-[0.28em] text-[#A87C4F] uppercase">
-                Chapter 01 · Interactive 3D Architectural Maquette
-              </span>
-              <h2 className="font-display mt-2 text-4xl font-light tracking-tight text-[#F4F0E8] sm:text-5xl">
-                Kibo Tower &amp; Garden Villas
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#A59E92]">
-              Orbit the sculptural limestone maquette and select any vertical tier to inspect floor
-              elevations, live unit availability, and sync directly with our private viewing desk.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-8 lg:grid-cols-12">
-            {/* Left/Center 3D Canvas */}
-            <div className="lg:col-span-7">
-              <ResidenceExplorer3D
-                selectedTier={selectedTier}
-                onSelectTier={(tier) => handleSelectTier(tier, false)}
-              />
-            </div>
-
-            {/* Right-Hand Architectural Dossier */}
-            <div className="flex flex-col justify-between border border-white/10 bg-[#171614] p-6 sm:p-8 lg:col-span-5">
-              <div>
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="font-mono-tabular text-[11px] tracking-[0.24em] text-[#C89763] uppercase">
-                    {activeTierObj.code} · {activeTierObj.floors}
-                  </span>
-                  <span className="border border-[#A87C4F]/50 bg-[#A87C4F]/15 px-2.5 py-1 font-mono-tabular text-[10px] tracking-[0.16em] text-[#C89763] uppercase">
-                    {activeTierObj.availableUnits} of {activeTierObj.totalUnits} Available
-                  </span>
-                </div>
-
-                <h3 className="font-display mt-5 text-3xl font-light text-[#F4F0E8] sm:text-4xl">
-                  {activeTierObj.id}
-                </h3>
-
-                <p className="mt-3 text-sm leading-relaxed text-[#B5AEA2]">
-                  {activeTierObj.summary}
-                </p>
-
-                <div className="mt-6 grid grid-cols-2 gap-px border border-white/10 bg-white/10">
-                  <div className="bg-[#121211] p-4">
-                    <span className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
-                      Starting Price
-                    </span>
-                    <span className="font-mono-tabular mt-1 block text-lg font-medium text-[#F4F0E8]">
-                      {formatKshCompact(activeTierObj.priceKsh)}
-                    </span>
-                    <span className="font-mono-tabular text-[11px] text-[#A87C4F]">
-                      {formatUsd(activeTierObj.priceUsd)}
-                    </span>
-                  </div>
-                  <div className="bg-[#121211] p-4">
-                    <span className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
-                      Floor Plate · Yield
-                    </span>
-                    <span className="font-mono-tabular mt-1 block whitespace-nowrap text-base font-medium text-[#F4F0E8]">
-                      {activeTierObj.areaSqm}
-                    </span>
-                    <span className="font-mono-tabular text-[11px] text-[#A87C4F]">
-                      {activeTierObj.yieldEstimate}
-                    </span>
-                  </div>
-                </div>
-
-                <ul className="mt-6 space-y-2.5">
-                  {activeTierObj.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2.5 text-sm text-[#D8D2C7]">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#A87C4F]" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-8 flex flex-col gap-2.5 border-t border-white/10 pt-6">
-                <button
-                  type="button"
-                  onClick={() => handleSelectTier(activeTierObj.id, true)}
-                  className="flex w-full cursor-pointer items-center justify-between bg-[#A87C4F] px-5 py-3.5 font-mono-tabular text-[11px] font-semibold tracking-[0.18em] text-[#121211] uppercase transition hover:bg-[#C89763]"
-                >
-                  <span>Schedule Private Viewing for {activeTierObj.id}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <span className="font-mono-tabular text-center text-[10px] tracking-[0.16em] text-[#8E877C] uppercase">
-                  Synced live with the Private Viewing Scheduler below
-                </span>
-              </div>
             </div>
           </div>
         </div>
@@ -678,16 +484,13 @@ export default function KiboExperience() {
       {/* CHAPTER 02: CURATED PORTFOLIO & INTERACTIVE FLOOR PLAN DRAWER (WARM LIMESTONE) */}
       <section
         id="residences"
-        className="border-y border-[#121211]/15 bg-[#F4F0E8] py-20 text-[#121211] lg:py-28"
+        className="border-y border-[#0F1F33]/15 bg-[#F7F8FA] py-20 text-[#0F1F33] lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 border-b border-[#121211]/15 pb-8 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-6 border-b border-[#0F1F33]/15 pb-8 lg:flex-row lg:items-end">
             <div>
-              <span className="font-mono-tabular text-[11px] tracking-[0.28em] text-[#8A6136] uppercase">
-                Chapter 02 · Nairobi Collection
-              </span>
-              <h2 className="font-display mt-2 text-4xl font-normal tracking-tight text-[#121211] sm:text-5xl">
-                Curated Residences &amp; Villas
+              <h2 className="font-display text-4xl font-normal tracking-tight text-[#0F1F33] sm:text-5xl">
+                Homes for sale
               </h2>
             </div>
 
@@ -698,10 +501,10 @@ export default function KiboExperience() {
                   key={loc}
                   type="button"
                   onClick={() => setLocationFilter(loc)}
-                  className={`cursor-pointer border px-3 py-1.5 font-mono-tabular text-[10px] tracking-[0.18em] uppercase transition ${
+                  className={`cursor-pointer border px-3 py-1.5 font-mono-tabular text-[13px] transition font-medium ${
                     locationFilter === loc
-                      ? "border-[#121211] bg-[#121211] text-[#F4F0E8]"
-                      : "border-[#121211]/20 bg-transparent text-[#4F4A42] hover:border-[#121211]"
+                      ? "border-[#0F1F33] bg-[#0F1F33] text-[#F7F8FA]"
+                      : "border-[#0F1F33]/20 bg-transparent text-[#3F4C5C] hover:border-[#0F1F33]"
                   }`}
                 >
                   {loc}
@@ -711,9 +514,9 @@ export default function KiboExperience() {
                 aria-label="Filter by Status"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="border border-[#121211]/20 bg-transparent px-3 py-1.5 font-mono-tabular text-[10px] tracking-[0.16em] text-[#121211] uppercase focus:border-[#121211] focus:outline-none"
+                className="border border-[#0F1F33]/20 bg-transparent px-3 py-1.5 font-mono-tabular text-[13px] text-[#0F1F33] focus:border-[#0F1F33] focus:outline-none font-medium"
               >
-                <option value="All">All Statuses</option>
+                <option value="All">Any status</option>
                 <option value="Available">Available</option>
                 <option value="Off-Plan">Off-Plan</option>
                 <option value="Last 2 Units">Last 2 Units</option>
@@ -730,7 +533,7 @@ export default function KiboExperience() {
                     setBudgetFilter("All");
                     setStatusFilter("All");
                   }}
-                  className="cursor-pointer px-2 py-1.5 font-mono-tabular text-[10px] tracking-[0.16em] text-[#8A6136] underline uppercase"
+                  className="cursor-pointer px-2 py-1.5 font-mono-tabular text-[13px] text-[#2F5480] underline font-medium "
                 >
                   Reset
                 </button>
@@ -739,8 +542,8 @@ export default function KiboExperience() {
           </div>
 
           {filteredListings.length === 0 ? (
-            <div className="mt-12 border border-[#121211]/15 bg-[#EAE3D5] p-12 text-center">
-              <p className="font-display text-2xl text-[#121211]">
+            <div className="mt-12 border border-[#0F1F33]/15 bg-[#E8EDF3] p-12 text-center">
+              <p className="font-display text-2xl text-[#0F1F33]">
                 No residences match those exact filters.
               </p>
               <button
@@ -751,7 +554,7 @@ export default function KiboExperience() {
                   setBudgetFilter("All");
                   setStatusFilter("All");
                 }}
-                className="mt-4 cursor-pointer bg-[#121211] px-5 py-2.5 font-mono-tabular text-[11px] tracking-[0.18em] text-[#F4F0E8] uppercase"
+                className="mt-4 cursor-pointer bg-[#0F1F33] px-5 py-2.5 font-mono-tabular text-[13px] text-[#F7F8FA] font-medium "
               >
                 View All 6 Residences
               </button>
@@ -761,59 +564,53 @@ export default function KiboExperience() {
               {filteredListings.map((item) => (
                 <article
                   key={item.id}
-                  className="group flex flex-col justify-between border border-[#121211]/15 bg-[#FAF8F4] transition hover:border-[#A87C4F]"
+                  className="group flex flex-col justify-between border border-[#0F1F33]/15 bg-[#FFFFFF] transition hover:border-[#9DB8D9]"
                 >
                   <div>
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#121211]">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-[#0F1F33]">
                       <img
                         src={item.image}
                         alt={item.name}
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       />
                       <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                        <span className="bg-[#121211]/90 px-2.5 py-1 font-mono-tabular text-[10px] tracking-[0.18em] text-[#F4F0E8] uppercase">
+                        <span className="bg-[#0F1F33]/90 px-2.5 py-1 font-mono-tabular text-[13px] text-[#F7F8FA] font-medium ">
                           {item.status}
                         </span>
-                        <span className="bg-[#A87C4F] px-2.5 py-1 font-mono-tabular text-[10px] font-medium tracking-[0.14em] text-[#121211] uppercase">
-                          {item.yieldPct} Yield
-                        </span>
                       </div>
-                      <span className="absolute right-3 bottom-3 bg-[#121211]/85 px-2.5 py-1 font-mono-tabular text-[10px] tracking-[0.14em] text-[#E4D5BC]">
-                        {item.paymentBadge}
-                      </span>
                     </div>
 
                     <div className="p-6">
-                      <div className="flex items-center justify-between font-mono-tabular text-[10px] tracking-[0.2em] text-[#635C52] uppercase">
+                      <div className="flex items-center justify-between font-mono-tabular text-[13px] text-[#556274] font-medium ">
                         <span className="flex items-center gap-1">
-                          <MapPin className="h-3 w-3 text-[#8A6136]" />
+                          <MapPin className="h-3 w-3 text-[#2F5480]" />
                           {item.location}
                         </span>
-                        <span>{item.code}</span>
+                        <span>{item.yieldPct} yield</span>
                       </div>
 
-                      <h3 className="font-display mt-2 text-2xl font-medium text-[#121211]">
+                      <h3 className="font-display mt-2 text-2xl font-medium text-[#0F1F33]">
                         {item.name}
                       </h3>
 
-                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#524C44]">
+                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#3F4C5C]">
                         {item.architectNote}
                       </p>
 
-                      <div className="mt-5 grid grid-cols-3 divide-x divide-[#121211]/10 border-y border-[#121211]/10 py-3 font-mono-tabular text-xs">
+                      <div className="mt-5 grid grid-cols-3 divide-x divide-[#0F1F33]/10 border-y border-[#0F1F33]/10 py-3 font-mono-tabular text-xs">
                         <div className="pr-2">
-                          <span className="block text-[9px] text-[#7A7368] uppercase">Area</span>
-                          <span className="font-medium text-[#121211]">{item.areaSqm} sq m</span>
+                          <span className="block text-[13px] text-[#6B7888] font-medium ">Area</span>
+                          <span className="font-medium text-[#0F1F33]">{item.areaSqm} sq m</span>
                         </div>
                         <div className="px-3">
-                          <span className="block text-[9px] text-[#7A7368] uppercase">Layout</span>
-                          <span className="font-medium text-[#121211]">
-                            {item.bedrooms}BR · {item.bathrooms}BA
+                          <span className="block text-[13px] text-[#6B7888] font-medium ">Layout</span>
+                          <span className="font-medium text-[#0F1F33]">
+                            {item.bedrooms} bd / {item.bathrooms} ba
                           </span>
                         </div>
                         <div className="pl-3">
-                          <span className="block text-[9px] text-[#7A7368] uppercase">Handover</span>
-                          <span className="font-medium text-[#121211]">
+                          <span className="block text-[13px] text-[#6B7888] font-medium ">Handover</span>
+                          <span className="font-medium text-[#0F1F33]">
                             {item.completion.replace("Ready for Occupation", "Ready")}
                           </span>
                         </div>
@@ -821,21 +618,22 @@ export default function KiboExperience() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#121211]/10 bg-[#F4F0E8]/70 px-6 py-4">
+                  <div className="flex items-center justify-between border-t border-[#0F1F33]/10 bg-[#F7F8FA]/70 px-6 py-4">
                     <div>
-                      <span className="font-mono-tabular block text-base font-semibold text-[#121211]">
+                      <span className="font-mono-tabular block text-base font-semibold text-[#0F1F33]">
                         {formatKsh(item.priceKsh)}
                       </span>
-                      <span className="font-mono-tabular text-[11px] text-[#635C52]">
+                      <span className="font-mono-tabular text-[11px] text-[#556274]">
                         {formatUsd(item.priceUsd)}
                       </span>
+                      <span className="block text-[11.5px] text-[#556274]">{item.paymentBadge}</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setActiveListing(item)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 border border-[#121211] bg-[#121211] px-3.5 py-2 font-mono-tabular text-[10px] tracking-[0.16em] text-[#F4F0E8] uppercase transition hover:bg-[#A87C4F] hover:border-[#A87C4F] hover:text-[#121211]"
+                      className="inline-flex cursor-pointer items-center gap-1.5 border border-[#0F1F33] bg-[#0F1F33] px-3.5 py-2 font-mono-tabular text-[13px] text-[#F7F8FA] transition hover:bg-[#9DB8D9] hover:border-[#9DB8D9] hover:text-[#0F1F33] font-medium"
                     >
-                      Floor Plan
+                      Details
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
@@ -846,8 +644,124 @@ export default function KiboExperience() {
         </div>
       </section>
 
+      {/* CHAPTER 01: INTERACTIVE 3D ARCHITECTURAL TOWER & RESIDENCE EXPLORER (BASALT) */}
+      <section id="explorer" className="bg-[#0F1F33] py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
+            <div>
+              <h2 className="font-display text-4xl font-light tracking-tight text-[#F7F8FA] sm:text-5xl">
+                Kibo Tower &amp; Garden Villas
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-[#A3B1C2]">
+              Choose a type of home to see prices, sizes and how many are still available.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-12">
+            <div className="flex flex-col lg:col-span-7">
+              <div className="relative min-h-[300px] flex-1 overflow-hidden bg-[#16283F] sm:min-h-[420px]">
+                {RESIDENCE_TIERS.map((t) => (
+                  <img
+                    key={t.id}
+                    src={TIER_PHOTOS[t.id]}
+                    alt={selectedTier === t.id ? t.id : ""}
+                    aria-hidden={selectedTier !== t.id}
+                    className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out ${
+                      selectedTier === t.id ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="grid grid-cols-2 gap-px border-x border-b border-white/10 bg-white/10 sm:grid-cols-4">
+                {RESIDENCE_TIERS.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    aria-pressed={selectedTier === t.id}
+                    onClick={() => handleSelectTier(t.id, false)}
+                    className={`cursor-pointer px-3 py-3.5 text-left text-[13px] font-medium leading-snug transition ${
+                      selectedTier === t.id ? "bg-[#F7F8FA] text-[#0F1F33]" : "bg-[#16283F] text-[#D5DDE7] hover:bg-[#0F1F33]"
+                    }`}
+                  >
+                    {t.id}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Right-Hand Architectural Dossier */}
+            <div className="flex flex-col justify-between border border-white/10 bg-[#16283F] p-6 sm:p-8 lg:col-span-5">
+              <div>
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <span className="font-mono-tabular text-[13px] text-[#C3D5EA] font-medium ">
+                    {activeTierObj.floors}
+                  </span>
+                  <span className="border border-[#9DB8D9]/50 bg-[#9DB8D9]/15 px-2.5 py-1 font-mono-tabular text-[13px] text-[#C3D5EA] font-medium ">
+                    {activeTierObj.availableUnits} of {activeTierObj.totalUnits} Available
+                  </span>
+                </div>
+
+                <h3 className="font-display mt-5 text-3xl font-light text-[#F7F8FA] sm:text-4xl">
+                  {activeTierObj.id}
+                </h3>
+
+                <p className="mt-3 text-sm leading-relaxed text-[#B6C2D0]">
+                  {activeTierObj.summary}
+                </p>
+
+                <div className="mt-6 grid grid-cols-2 gap-px border border-white/10 bg-white/10">
+                  <div className="bg-[#0F1F33] p-4">
+                    <span className="font-mono-tabular block text-[13px] text-[#A3B1C2] font-medium ">
+                      Starting price
+                    </span>
+                    <span className="font-mono-tabular mt-1 block text-lg font-medium text-[#F7F8FA]">
+                      {formatKshCompact(activeTierObj.priceKsh)}
+                    </span>
+                    <span className="font-mono-tabular text-[11px] text-[#9DB8D9]">
+                      {formatUsd(activeTierObj.priceUsd)}
+                    </span>
+                  </div>
+                  <div className="bg-[#0F1F33] p-4">
+                    <span className="font-mono-tabular block text-[13px] text-[#A3B1C2] font-medium ">
+                      Size and rental yield
+                    </span>
+                    <span className="font-mono-tabular mt-1 block whitespace-nowrap text-base font-medium text-[#F7F8FA]">
+                      {activeTierObj.areaSqm}
+                    </span>
+                    <span className="font-mono-tabular text-[11px] text-[#9DB8D9]">
+                      {activeTierObj.yieldEstimate}
+                    </span>
+                  </div>
+                </div>
+
+                <ul className="mt-6 space-y-2.5">
+                  {activeTierObj.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2.5 text-sm text-[#D5DDE7]">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#9DB8D9]" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-8 flex flex-col gap-2.5 border-t border-white/10 pt-6">
+                <button
+                  type="button"
+                  onClick={() => handleSelectTier(activeTierObj.id, true)}
+                  className="flex w-full cursor-pointer items-center justify-between bg-[#9DB8D9] px-5 py-3.5 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA]"
+                >
+                  <span>Book a viewing</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CHAPTER 03: FULL-BLEED ROOFTOP SANCTUARY & AMENITIES (BASALT) */}
-      <section id="amenities" className="bg-[#121211] py-20 lg:py-28">
+      <section id="amenities" className="bg-[#0F1F33] py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
@@ -857,35 +771,22 @@ export default function KiboExperience() {
                   alt="Kibo Residences rooftop infinity pool and private timber pavilion overlooking Nairobi at sunset"
                   className="aspect-[16/10] w-full object-cover"
                 />
-                <div className="absolute right-4 bottom-4 border border-white/15 bg-[#121211]/85 px-4 py-2 backdrop-blur-sm">
-                  <span className="font-mono-tabular text-[10px] tracking-[0.22em] text-[#C89763] uppercase">
-                    Level 17 · Residents&apos; Sky Pavilion
-                  </span>
-                </div>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <span className="font-mono-tabular text-[11px] tracking-[0.28em] text-[#A87C4F] uppercase">
-                Chapter 03 · Architectural Infrastructure
-              </span>
-              <h2 className="font-display mt-2 text-4xl font-light text-[#F4F0E8] sm:text-5xl">
-                Quiet Permanence,
-                <br />
-                Engineered for Nairobi.
+              <h2 className="font-display text-4xl font-light text-[#F7F8FA] sm:text-5xl">
+                Everything residents need.
               </h2>
 
               <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
                 {AMENITIES.map((a) => (
                   <div key={a.num} className="flex gap-4 py-4">
-                    <span className="font-mono-tabular text-xs font-medium text-[#A87C4F]">
-                      {a.num}
-                    </span>
                     <div>
-                      <h3 className="text-sm font-medium tracking-wide text-[#F4F0E8]">
+                      <h3 className="text-[15px] font-medium text-[#F7F8FA]">
                         {a.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#A59E92]">{a.body}</p>
+                      <p className="mt-1 text-[13.5px] leading-relaxed text-[#A3B1C2]">{a.body}</p>
                     </div>
                   </div>
                 ))}
@@ -898,19 +799,16 @@ export default function KiboExperience() {
       {/* CHAPTER 04: INTERACTIVE KSH MORTGAGE & OFF-PLAN PAYMENT CALCULATOR (WARM LIMESTONE) */}
       <section
         id="calculator"
-        className="border-y border-[#121211]/15 bg-[#F4F0E8] py-20 text-[#121211] lg:py-28"
+        className="border-y border-[#0F1F33]/15 bg-[#F7F8FA] py-20 text-[#0F1F33] lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 border-b border-[#121211]/15 pb-8 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-6 border-b border-[#0F1F33]/15 pb-8 lg:flex-row lg:items-end">
             <div>
-              <span className="font-mono-tabular text-[11px] tracking-[0.28em] text-[#8A6136] uppercase">
-                Chapter 04 · Acquisition Structuring
-              </span>
-              <h2 className="font-display mt-2 text-4xl font-normal text-[#121211] sm:text-5xl">
-                KSh Payment &amp; Mortgage Calculator
+              <h2 className="font-display text-4xl font-normal text-[#0F1F33] sm:text-5xl">
+                Plan your payments
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#524C44]">
+            <p className="max-w-md text-sm leading-relaxed text-[#3F4C5C]">
               Compare our 0% interest 24-month off-plan milestone schedule against Kenyan commercial
               bank mortgage financing, including Nairobi 4% urban stamp duty.
             </p>
@@ -918,15 +816,15 @@ export default function KiboExperience() {
 
           <div className="mt-10 grid gap-8 lg:grid-cols-12">
             {/* Controls */}
-            <div className="space-y-7 border border-[#121211]/15 bg-[#FAF8F4] p-6 sm:p-8 lg:col-span-7">
-              <div className="grid grid-cols-2 gap-2 border border-[#121211]/15 p-1">
+            <div className="space-y-7 border border-[#0F1F33]/15 bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7">
+              <div className="grid grid-cols-2 gap-2 border border-[#0F1F33]/15 p-1">
                 <button
                   type="button"
                   onClick={() => setPlanMode("offplan")}
-                  className={`cursor-pointer py-2.5 font-mono-tabular text-[11px] tracking-[0.15em] uppercase transition ${
+                  className={`cursor-pointer py-2.5 font-mono-tabular text-[13px] transition font-medium ${
                     planMode === "offplan"
-                      ? "bg-[#121211] text-[#F4F0E8]"
-                      : "text-[#524C44] hover:text-[#121211]"
+                      ? "bg-[#0F1F33] text-[#F7F8FA]"
+                      : "text-[#3F4C5C] hover:text-[#0F1F33]"
                   }`}
                 >
                   0% Developer 24-Mo Off-Plan
@@ -934,10 +832,10 @@ export default function KiboExperience() {
                 <button
                   type="button"
                   onClick={() => setPlanMode("mortgage")}
-                  className={`cursor-pointer py-2.5 font-mono-tabular text-[11px] tracking-[0.15em] uppercase transition ${
+                  className={`cursor-pointer py-2.5 font-mono-tabular text-[13px] transition font-medium ${
                     planMode === "mortgage"
-                      ? "bg-[#121211] text-[#F4F0E8]"
-                      : "text-[#524C44] hover:text-[#121211]"
+                      ? "bg-[#0F1F33] text-[#F7F8FA]"
+                      : "text-[#3F4C5C] hover:text-[#0F1F33]"
                   }`}
                 >
                   Kenyan Bank Mortgage
@@ -949,11 +847,11 @@ export default function KiboExperience() {
                 <div className="flex items-baseline justify-between">
                   <label
                     htmlFor="calc-price"
-                    className="font-mono-tabular text-[11px] tracking-[0.2em] text-[#524C44] uppercase"
+                    className="font-mono-tabular text-[13px] text-[#3F4C5C] font-medium "
                   >
                     Residence Price (KSh)
                   </label>
-                  <span className="font-mono-tabular text-xl font-semibold text-[#121211]">
+                  <span className="font-mono-tabular text-xl font-semibold text-[#0F1F33]">
                     {formatKsh(calcPrice)}
                   </span>
                 </div>
@@ -967,7 +865,7 @@ export default function KiboExperience() {
                   onChange={(e) => setCalcPrice(Number(e.target.value))}
                   className="kibo-slider mt-3 w-full"
                 />
-                <div className="mt-1.5 flex justify-between font-mono-tabular text-[10px] text-[#7A7368]">
+                <div className="mt-1.5 flex justify-between font-mono-tabular text-[10px] text-[#6B7888]">
                   <span>KSh 12M</span>
                   <span>KSh 42M</span>
                   <span>KSh 95M</span>
@@ -979,11 +877,11 @@ export default function KiboExperience() {
                 <div className="flex items-baseline justify-between">
                   <label
                     htmlFor="calc-deposit"
-                    className="font-mono-tabular text-[11px] tracking-[0.2em] text-[#524C44] uppercase"
+                    className="font-mono-tabular text-[13px] text-[#3F4C5C] font-medium "
                   >
                     Initial Deposit ({depositPct}%)
                   </label>
-                  <span className="font-mono-tabular text-base font-semibold text-[#121211]">
+                  <span className="font-mono-tabular text-base font-semibold text-[#0F1F33]">
                     {formatKsh(calcStats.depositAmount)}
                   </span>
                 </div>
@@ -997,7 +895,7 @@ export default function KiboExperience() {
                   onChange={(e) => setDepositPct(Number(e.target.value))}
                   className="kibo-slider mt-3 w-full"
                 />
-                <div className="mt-1.5 flex justify-between font-mono-tabular text-[10px] text-[#7A7368]">
+                <div className="mt-1.5 flex justify-between font-mono-tabular text-[10px] text-[#6B7888]">
                   <span>20% Min</span>
                   <span>35%</span>
                   <span>50%</span>
@@ -1006,16 +904,16 @@ export default function KiboExperience() {
 
               {/* Mortgage Specific Controls */}
               {planMode === "mortgage" && (
-                <div className="grid gap-6 border-t border-[#121211]/10 pt-5 sm:grid-cols-2">
+                <div className="grid gap-6 border-t border-[#0F1F33]/10 pt-5 sm:grid-cols-2">
                   <div>
                     <div className="flex items-baseline justify-between">
                       <label
                         htmlFor="calc-rate"
-                        className="font-mono-tabular text-[10px] tracking-[0.2em] text-[#524C44] uppercase"
+                        className="font-mono-tabular text-[13px] text-[#3F4C5C] font-medium "
                       >
                         Interest Rate p.a.
                       </label>
-                      <span className="font-mono-tabular text-sm font-semibold text-[#121211]">
+                      <span className="font-mono-tabular text-sm font-semibold text-[#0F1F33]">
                         {mortgageRate.toFixed(1)}%
                       </span>
                     </div>
@@ -1034,11 +932,11 @@ export default function KiboExperience() {
                     <div className="flex items-baseline justify-between">
                       <label
                         htmlFor="calc-years"
-                        className="font-mono-tabular text-[10px] tracking-[0.2em] text-[#524C44] uppercase"
+                        className="font-mono-tabular text-[13px] text-[#3F4C5C] font-medium "
                       >
                         Tenor
                       </label>
-                      <span className="font-mono-tabular text-sm font-semibold text-[#121211]">
+                      <span className="font-mono-tabular text-sm font-semibold text-[#0F1F33]">
                         {mortgageYears} Years
                       </span>
                     </div>
@@ -1058,45 +956,45 @@ export default function KiboExperience() {
             </div>
 
             {/* Dark Basalt Readout Card */}
-            <div className="flex flex-col justify-between border border-[#121211] bg-[#121211] p-6 text-[#F4F0E8] sm:p-8 lg:col-span-5">
+            <div className="flex flex-col justify-between border border-[#0F1F33] bg-[#0F1F33] p-6 text-[#F7F8FA] sm:p-8 lg:col-span-5">
               <div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="font-mono-tabular text-[10px] tracking-[0.24em] text-[#C89763] uppercase">
+                  <span className="font-mono-tabular text-[13px] text-[#C3D5EA] font-medium ">
                     {planMode === "offplan"
                       ? "0% Off-Plan · 24 Monthly Installments"
                       : `Kenyan Mortgage · ${mortgageRate.toFixed(1)}% / ${mortgageYears} Yrs`}
                   </span>
-                  <SlidersHorizontal className="h-4 w-4 text-[#A87C4F]" />
+                  <SlidersHorizontal className="h-4 w-4 text-[#9DB8D9]" />
                 </div>
 
                 <div className="mt-6">
-                  <span className="font-mono-tabular block text-[10px] tracking-[0.22em] text-[#A59E92] uppercase">
+                  <span className="font-mono-tabular block text-[13px] text-[#A3B1C2] font-medium ">
                     Estimated Monthly Installment
                   </span>
-                  <div className="font-mono-tabular mt-1 text-3xl font-semibold text-[#F4F0E8] sm:text-4xl">
+                  <div className="font-mono-tabular mt-1 text-3xl font-semibold text-[#F7F8FA] sm:text-4xl">
                     {formatKsh(calcStats.monthlyInstallment)}
                   </div>
-                  <span className="font-mono-tabular text-xs text-[#C89763]">
+                  <span className="font-mono-tabular text-xs text-[#C3D5EA]">
                     ≈ {formatUsd(calcStats.monthlyInstallment / 129.5)} / month
                   </span>
                 </div>
 
                 <div className="mt-6 space-y-3 border-t border-white/10 pt-5 font-mono-tabular text-xs">
                   <div className="flex justify-between">
-                    <span className="text-[#A59E92]">Booking Deposit ({depositPct}%)</span>
-                    <span className="text-[#F4F0E8]">{formatKsh(calcStats.depositAmount)}</span>
+                    <span className="text-[#A3B1C2]">Booking Deposit ({depositPct}%)</span>
+                    <span className="text-[#F7F8FA]">{formatKsh(calcStats.depositAmount)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#A59E92]">Balance Financed</span>
-                    <span className="text-[#F4F0E8]">{formatKsh(calcStats.balance)}</span>
+                    <span className="text-[#A3B1C2]">Balance Financed</span>
+                    <span className="text-[#F7F8FA]">{formatKsh(calcStats.balance)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#A59E92]">Nairobi Stamp Duty (4% Urban)</span>
-                    <span className="text-[#C89763]">{formatKsh(calcStats.stampDuty)}</span>
+                    <span className="text-[#A3B1C2]">Nairobi Stamp Duty (4% Urban)</span>
+                    <span className="text-[#C3D5EA]">{formatKsh(calcStats.stampDuty)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#A59E92]">Est. Legal &amp; Conveyancing (~1.5%)</span>
-                    <span className="text-[#F4F0E8]">{formatKsh(calcStats.legalEstimate)}</span>
+                    <span className="text-[#A3B1C2]">Est. Legal &amp; Conveyancing (~1.5%)</span>
+                    <span className="text-[#F7F8FA]">{formatKsh(calcStats.legalEstimate)}</span>
                   </div>
                 </div>
               </div>
@@ -1104,7 +1002,7 @@ export default function KiboExperience() {
               <button
                 type="button"
                 onClick={handleSendPlanToAdvisor}
-                className="mt-8 flex w-full cursor-pointer items-center justify-between bg-[#A87C4F] px-5 py-3.5 font-mono-tabular text-[11px] font-semibold tracking-[0.18em] text-[#121211] uppercase transition hover:bg-[#C89763]"
+                className="mt-8 flex w-full cursor-pointer items-center justify-between bg-[#9DB8D9] px-5 py-3.5 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA]"
               >
                 <span>Send Plan to Advisor</span>
                 <ArrowRight className="h-4 w-4" />
@@ -1115,44 +1013,38 @@ export default function KiboExperience() {
       </section>
 
       {/* CHAPTER 05: PRIVATE VIEWING & OFF-PLAN INQUIRY SCHEDULER (BASALT) */}
-      <section id="viewing" className="bg-[#121211] py-20 lg:py-28">
+      <section id="viewing" className="bg-[#0F1F33] py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span className="font-mono-tabular text-[11px] tracking-[0.28em] text-[#A87C4F] uppercase">
-                Chapter 05 · Private Viewing Desk
-              </span>
-              <h2 className="font-display mt-2 text-4xl font-light text-[#F4F0E8] sm:text-5xl">
-                Reserve a Private
-                <br />
-                Architectural Tour
+              <h2 className="font-display text-4xl font-light text-[#F7F8FA] sm:text-5xl">
+                Book a private viewing
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#A59E92]">
+              <p className="mt-4 text-sm leading-relaxed text-[#A3B1C2]">
                 Private show-suite viewings at Riverside Drive and Mbagathi Ridge are hosted by our
-                senior sales directors seven days a week. Every request logs directly to our live
-                operations desk with an instant booking reference.
+                senior sales directors seven days a week. You&apos;ll get a booking reference straight away.
               </p>
 
-              <div className="mt-8 space-y-4 border-t border-white/10 pt-6 text-sm text-[#D8D2C7]">
+              <div className="mt-8 space-y-4 border-t border-white/10 pt-6 text-sm text-[#D5DDE7]">
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A87C4F]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9DB8D9]" />
                   <div>
-                    <div className="font-medium text-[#F4F0E8]">Sales Gallery &amp; Show Suite</div>
-                    <div className="text-xs text-[#A59E92]">{STUDIO_ADDRESS}</div>
+                    <div className="font-medium text-[#F7F8FA]">Sales Gallery &amp; Show Suite</div>
+                    <div className="text-xs text-[#A3B1C2]">{STUDIO_ADDRESS}</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#A87C4F]" />
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#9DB8D9]" />
                   <div>
-                    <div className="font-medium text-[#F4F0E8]">Direct WhatsApp &amp; Private Line</div>
-                    <div className="font-mono-tabular text-xs text-[#C89763]">+254 113 196 070</div>
+                    <div className="font-medium text-[#F7F8FA]">Direct WhatsApp &amp; Private Line</div>
+                    <div className="font-mono-tabular text-xs text-[#C3D5EA]">+254 113 196 070</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#A87C4F]" />
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#9DB8D9]" />
                   <div>
-                    <div className="font-medium text-[#F4F0E8]">Diaspora Virtual Walkthroughs</div>
-                    <div className="text-xs text-[#A59E92]">
+                    <div className="font-medium text-[#F7F8FA]">Diaspora Virtual Walkthroughs</div>
+                    <div className="text-xs text-[#A3B1C2]">
                       Live 4K WhatsApp &amp; Zoom tours available for UK, US, and UAE buyers.
                     </div>
                   </div>
@@ -1160,31 +1052,31 @@ export default function KiboExperience() {
               </div>
             </div>
 
-            <div className="border border-white/10 bg-[#171614] p-6 sm:p-8 lg:col-span-7">
+            <div className="border border-white/10 bg-[#16283F] p-6 sm:p-8 lg:col-span-7">
               {confirmation ? (
                 <div className="space-y-6 py-4">
-                  <div className="inline-flex items-center gap-2 border border-[#A87C4F] bg-[#A87C4F]/15 px-3 py-1 font-mono-tabular text-[11px] tracking-[0.22em] text-[#C89763] uppercase">
+                  <div className="inline-flex items-center gap-2 border border-[#9DB8D9] bg-[#9DB8D9]/15 px-3 py-1 font-mono-tabular text-[13px] text-[#C3D5EA] font-medium ">
                     <Check className="h-3.5 w-3.5" />
                     Private Viewing Confirmed
                   </div>
-                  <h3 className="font-display text-3xl font-light text-[#F4F0E8]">
+                  <h3 className="font-display text-3xl font-light text-[#F7F8FA]">
                     Reference{" "}
-                    <span className="font-mono-tabular text-[#C89763]">{confirmation.refCode}</span>
+                    <span className="font-mono-tabular text-[#C3D5EA]">{confirmation.refCode}</span>
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#B5AEA2]">
+                  <p className="text-sm leading-relaxed text-[#B6C2D0]">
                     Your private architectural tour for{" "}
-                    <strong className="text-[#F4F0E8]">{confirmation.listingName}</strong> on{" "}
-                    <strong className="text-[#F4F0E8]">
+                    <strong className="text-[#F7F8FA]">{confirmation.listingName}</strong> on{" "}
+                    <strong className="text-[#F7F8FA]">
                       {confirmation.date} at {confirmation.slot}
                     </strong>{" "}
-                    has been recorded in our live Nairobi CRM.
+                    has been received by our sales team.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <a
                       href={confirmation.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#A87C4F] px-5 py-3 font-mono-tabular text-[11px] font-semibold tracking-[0.18em] text-[#121211] uppercase transition hover:bg-[#C89763]"
+                      className="inline-flex items-center gap-2 bg-[#9DB8D9] px-5 py-3 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA]"
                     >
                       Confirm on WhatsApp
                       <ArrowUpRight className="h-4 w-4" />
@@ -1192,7 +1084,7 @@ export default function KiboExperience() {
                     <button
                       type="button"
                       onClick={() => setConfirmation(null)}
-                      className="cursor-pointer border border-white/20 px-5 py-3 font-mono-tabular text-[11px] tracking-[0.18em] text-[#F4F0E8] uppercase transition hover:border-[#A87C4F]"
+                      className="cursor-pointer border border-white/20 px-5 py-3 font-mono-tabular text-[13px] text-[#F7F8FA] transition hover:border-[#9DB8D9] font-medium"
                     >
                       Book Another Tour
                     </button>
@@ -1202,13 +1094,13 @@ export default function KiboExperience() {
                 <form onSubmit={handleViewingSubmit} className="space-y-5">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A87C4F] uppercase">
+                      <label className="font-mono-tabular block text-[13px] text-[#9DB8D9] font-medium ">
                         Selected Residence Tier
                       </label>
                       <select
                         value={selectedTier}
                         onChange={(e) => handleSelectTier(e.target.value as ResidenceTierId, false)}
-                        className="mt-1.5 w-full border border-white/15 bg-[#121211] px-3.5 py-2.5 text-sm text-[#F4F0E8] focus:border-[#A87C4F] focus:outline-none"
+                        className="mt-1.5 w-full border border-white/15 bg-[#0F1F33] px-3.5 py-2.5 text-sm text-[#F7F8FA] focus:border-[#9DB8D9] focus:outline-none"
                       >
                         {RESIDENCE_TIERS.map((t) => (
                           <option key={t.id} value={t.id}>
@@ -1218,13 +1110,13 @@ export default function KiboExperience() {
                       </select>
                     </div>
                     <div>
-                      <label className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A87C4F] uppercase">
+                      <label className="font-mono-tabular block text-[13px] text-[#9DB8D9] font-medium ">
                         Specific Residence
                       </label>
                       <select
                         value={viewingListing}
                         onChange={(e) => setViewingListing(e.target.value)}
-                        className="mt-1.5 w-full border border-white/15 bg-[#121211] px-3.5 py-2.5 text-sm text-[#F4F0E8] focus:border-[#A87C4F] focus:outline-none"
+                        className="mt-1.5 w-full border border-white/15 bg-[#0F1F33] px-3.5 py-2.5 text-sm text-[#F7F8FA] focus:border-[#9DB8D9] focus:outline-none"
                       >
                         {PROPERTY_LISTINGS.map((p) => (
                           <option key={p.id} value={p.name}>
@@ -1237,7 +1129,7 @@ export default function KiboExperience() {
 
                   <div className="grid gap-4 sm:grid-cols-3">
                     <div>
-                      <label className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+                      <label className="font-mono-tabular block text-[13px] text-[#A3B1C2] font-medium ">
                         Full Name *
                       </label>
                       <input
@@ -1246,11 +1138,11 @@ export default function KiboExperience() {
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
                         placeholder="e.g. Dr. Wanjiku Njoroge"
-                        className="mt-1.5 w-full border border-white/15 bg-[#121211] px-3.5 py-2.5 text-sm text-[#F4F0E8] placeholder:text-[#666058] focus:border-[#A87C4F] focus:outline-none"
+                        className="mt-1.5 w-full border border-white/15 bg-[#0F1F33] px-3.5 py-2.5 text-sm text-[#F7F8FA] placeholder:text-[#556274] focus:border-[#9DB8D9] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+                      <label className="font-mono-tabular block text-[13px] text-[#A3B1C2] font-medium ">
                         Email *
                       </label>
                       <input
@@ -1259,11 +1151,11 @@ export default function KiboExperience() {
                         value={clientEmail}
                         onChange={(e) => setClientEmail(e.target.value)}
                         placeholder="name@company.co.ke"
-                        className="mt-1.5 w-full border border-white/15 bg-[#121211] px-3.5 py-2.5 text-sm text-[#F4F0E8] placeholder:text-[#666058] focus:border-[#A87C4F] focus:outline-none"
+                        className="mt-1.5 w-full border border-white/15 bg-[#0F1F33] px-3.5 py-2.5 text-sm text-[#F7F8FA] placeholder:text-[#556274] focus:border-[#9DB8D9] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+                      <label className="font-mono-tabular block text-[13px] text-[#A3B1C2] font-medium ">
                         Phone / WhatsApp *
                       </label>
                       <input
@@ -1272,14 +1164,14 @@ export default function KiboExperience() {
                         value={clientPhone}
                         onChange={(e) => setClientPhone(e.target.value)}
                         placeholder="+254 7XX XXX XXX"
-                        className="mt-1.5 w-full border border-white/15 bg-[#121211] px-3.5 py-2.5 text-sm text-[#F4F0E8] placeholder:text-[#666058] focus:border-[#A87C4F] focus:outline-none"
+                        className="mt-1.5 w-full border border-white/15 bg-[#0F1F33] px-3.5 py-2.5 text-sm text-[#F7F8FA] placeholder:text-[#556274] focus:border-[#9DB8D9] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-3">
                     <div>
-                      <label className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+                      <label className="font-mono-tabular block text-[13px] text-[#A3B1C2] font-medium ">
                         Preferred Date *
                       </label>
                       <input
@@ -1287,17 +1179,17 @@ export default function KiboExperience() {
                         required
                         value={preferredDate}
                         onChange={(e) => setPreferredDate(e.target.value)}
-                        className="mt-1.5 w-full border border-white/15 bg-[#121211] px-3.5 py-2.5 text-sm text-[#F4F0E8] focus:border-[#A87C4F] focus:outline-none"
+                        className="mt-1.5 w-full border border-white/15 bg-[#0F1F33] px-3.5 py-2.5 text-sm text-[#F7F8FA] focus:border-[#9DB8D9] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+                      <label className="font-mono-tabular block text-[13px] text-[#A3B1C2] font-medium ">
                         Time Slot (EAT)
                       </label>
                       <select
                         value={preferredSlot}
                         onChange={(e) => setPreferredSlot(e.target.value)}
-                        className="mt-1.5 w-full border border-white/15 bg-[#121211] px-3.5 py-2.5 text-sm text-[#F4F0E8] focus:border-[#A87C4F] focus:outline-none"
+                        className="mt-1.5 w-full border border-white/15 bg-[#0F1F33] px-3.5 py-2.5 text-sm text-[#F7F8FA] focus:border-[#9DB8D9] focus:outline-none"
                       >
                         <option value="10:00 AM EAT">10:00 AM EAT</option>
                         <option value="11:00 AM EAT">11:00 AM EAT</option>
@@ -1307,13 +1199,13 @@ export default function KiboExperience() {
                       </select>
                     </div>
                     <div>
-                      <label className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+                      <label className="font-mono-tabular block text-[13px] text-[#A3B1C2] font-medium ">
                         Financing Track
                       </label>
                       <select
                         value={financingType}
                         onChange={(e) => setFinancingType(e.target.value)}
-                        className="mt-1.5 w-full border border-white/15 bg-[#121211] px-3.5 py-2.5 text-sm text-[#F4F0E8] focus:border-[#A87C4F] focus:outline-none"
+                        className="mt-1.5 w-full border border-white/15 bg-[#0F1F33] px-3.5 py-2.5 text-sm text-[#F7F8FA] focus:border-[#9DB8D9] focus:outline-none"
                       >
                         <option value="Developer Off-Plan (0%)">Developer Off-Plan (0%)</option>
                         <option value="Kenyan Mortgage (13.8%)">Kenyan Mortgage (13.8%)</option>
@@ -1323,7 +1215,7 @@ export default function KiboExperience() {
                   </div>
 
                   <div>
-                    <label className="font-mono-tabular block text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+                    <label className="font-mono-tabular block text-[13px] text-[#A3B1C2] font-medium ">
                       Notes or Payment Plan Summary
                     </label>
                     <textarea
@@ -1331,7 +1223,7 @@ export default function KiboExperience() {
                       value={viewingNotes}
                       onChange={(e) => setViewingNotes(e.target.value)}
                       placeholder="Floor preference, investment yield goals, or diaspora viewing instructions..."
-                      className="mt-1.5 w-full border border-white/15 bg-[#121211] px-3.5 py-2.5 text-sm text-[#F4F0E8] placeholder:text-[#666058] focus:border-[#A87C4F] focus:outline-none"
+                      className="mt-1.5 w-full border border-white/15 bg-[#0F1F33] px-3.5 py-2.5 text-sm text-[#F7F8FA] placeholder:text-[#556274] focus:border-[#9DB8D9] focus:outline-none"
                     />
                   </div>
 
@@ -1344,7 +1236,7 @@ export default function KiboExperience() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex w-full cursor-pointer items-center justify-between bg-[#F4F0E8] px-6 py-3.5 font-mono-tabular text-[11px] font-semibold tracking-[0.2em] text-[#121211] uppercase transition hover:bg-[#C89763] disabled:opacity-50"
+                    className="flex w-full cursor-pointer items-center justify-between bg-[#F7F8FA] px-6 py-3.5 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA] disabled:opacity-50"
                   >
                     <span>
                       {submitting
@@ -1361,14 +1253,14 @@ export default function KiboExperience() {
       </section>
 
       {/* MONUMENTAL EDITORIAL FOOTER */}
-      <footer className="border-t border-white/10 bg-[#0D0D0C] pt-16 pb-10">
+      <footer className="border-t border-white/10 bg-[#0B1726] pt-16 pb-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-4">
             <div className="md:col-span-2">
-              <div className="font-mono-tabular text-[10px] tracking-[0.28em] text-[#A87C4F] uppercase">
-                Nairobi Flagship Developments
+              <div className="font-mono-tabular text-[13px] text-[#9DB8D9] font-medium ">
+                Kibo Residences
               </div>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#A59E92]">
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-[#A3B1C2]">
                 Architectural residences crafted for generational permanence across Riverside Drive,
                 Karen, Lavington, and Kilimani.
               </p>
@@ -1376,48 +1268,47 @@ export default function KiboExperience() {
                 <button
                   type="button"
                   onClick={() => setConciergeOpen(true)}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-[#A87C4F]/60 px-4 py-2 font-mono-tabular text-[10px] tracking-[0.18em] text-[#C89763] uppercase transition hover:bg-[#A87C4F] hover:text-[#121211]"
+                  className="inline-flex cursor-pointer items-center gap-2 border border-[#9DB8D9]/60 px-4 py-2 font-mono-tabular text-[13px] text-[#C3D5EA] transition hover:bg-[#9DB8D9] hover:text-[#0F1F33] font-medium"
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Open AI Property Concierge
+                  Ask a question
                 </button>
                 <Link
                   href="/admin"
-                  className="inline-flex items-center gap-2 border border-white/15 px-4 py-2 font-mono-tabular text-[10px] tracking-[0.18em] text-[#D8D2C7] uppercase transition hover:border-[#F4F0E8]"
+                  className="inline-flex items-center gap-2 border border-white/15 px-4 py-2 font-mono-tabular text-[13px] text-[#D5DDE7] transition hover:border-[#F7F8FA] font-medium"
                 >
                   <Building2 className="h-3.5 w-3.5" />
-                  Live Sales CRM
+                  Sales team login
                 </Link>
               </div>
             </div>
 
             <div>
-              <div className="font-mono-tabular text-[10px] tracking-[0.24em] text-[#A87C4F] uppercase">
+              <div className="font-mono-tabular text-[13px] text-[#9DB8D9] font-medium ">
                 Sales Gallery
               </div>
-              <p className="mt-3 text-sm text-[#D8D2C7]">{STUDIO_ADDRESS}</p>
-              <p className="mt-1 font-mono-tabular text-xs text-[#A59E92]">+254 113 196 070</p>
-              <p className="mt-1 font-mono-tabular text-xs text-[#A59E92]">{CONTACT_EMAIL}</p>
+              <p className="mt-3 text-sm text-[#D5DDE7]">{STUDIO_ADDRESS}</p>
+              <p className="mt-1 font-mono-tabular text-xs text-[#A3B1C2]">+254 113 196 070</p>
+              <p className="mt-1 font-mono-tabular text-xs text-[#A3B1C2]">{CONTACT_EMAIL}</p>
             </div>
 
             <div>
-              <div className="font-mono-tabular text-[10px] tracking-[0.24em] text-[#A87C4F] uppercase">
-                Quick Navigation
+              <div className="font-mono-tabular text-[13px] text-[#9DB8D9] font-medium ">
+                Explore
               </div>
-              <ul className="mt-3 space-y-2 text-xs text-[#A59E92]">
+              <ul className="mt-3 space-y-2 text-sm text-[#A3B1C2]">
                 <li>
-                  <a href="#explorer" className="transition hover:text-[#F4F0E8]">
-                    3D Tower Explorer
+                  <a href="#explorer" className="transition hover:text-[#F7F8FA]">
+                    Kibo Tower
                   </a>
                 </li>
                 <li>
-                  <a href="#residences" className="transition hover:text-[#F4F0E8]">
-                    Residences &amp; Floor Plans
+                  <a href="#residences" className="transition hover:text-[#F7F8FA]">
+                    Homes for sale
                   </a>
                 </li>
                 <li>
-                  <a href="#calculator" className="transition hover:text-[#F4F0E8]">
-                    KSh Payment Calculator
+                  <a href="#calculator" className="transition hover:text-[#F7F8FA]">
+                    Payment plans
                   </a>
                 </li>
                 <li>
@@ -1425,9 +1316,9 @@ export default function KiboExperience() {
                     href={`https://wa.me/${WHATSAPP_NUMBER}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition hover:text-[#C89763]"
+                    className="transition hover:text-[#C3D5EA]"
                   >
-                    WhatsApp Private Desk
+                    WhatsApp us
                   </a>
                 </li>
               </ul>
@@ -1435,11 +1326,11 @@ export default function KiboExperience() {
           </div>
 
           <div className="mt-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="font-display text-[clamp(3.2rem,10vw,7.5rem)] leading-[0.82] font-light tracking-[0.06em] text-white/10 select-none">
+            <div className="font-display whitespace-nowrap text-[clamp(2rem,6vw,5rem)] leading-none text-white/10 select-none">
               KIBO RESIDENCES
             </div>
-            <div className="font-mono-tabular text-[10px] tracking-[0.2em] text-[#7A7368] uppercase">
-              Crafted by Origin Technologies · Nairobi
+            <div className="font-mono-tabular text-[13px] text-[#6B7888] font-medium ">
+              Website by Origin Technologies
             </div>
           </div>
         </div>
@@ -1453,13 +1344,13 @@ export default function KiboExperience() {
           aria-modal="true"
           aria-label={activeListing.name}
         >
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-[#A87C4F]/40 bg-[#121211] text-[#F4F0E8] shadow-2xl">
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#121211]/95 px-6 py-4 backdrop-blur-sm">
+          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-[#9DB8D9]/40 bg-[#0F1F33] text-[#F7F8FA] shadow-2xl">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#0F1F33]/95 px-6 py-4 backdrop-blur-sm">
               <div>
-                <span className="font-mono-tabular text-[10px] tracking-[0.24em] text-[#C89763] uppercase">
-                  {activeListing.code} · {activeListing.address}
+                <span className="font-mono-tabular text-[13px] text-[#C3D5EA] font-medium ">
+                  {activeListing.address}
                 </span>
-                <h3 className="font-display text-2xl font-light text-[#F4F0E8]">
+                <h3 className="font-display text-2xl font-light text-[#F7F8FA]">
                   {activeListing.name}
                 </h3>
               </div>
@@ -1467,7 +1358,7 @@ export default function KiboExperience() {
                 type="button"
                 onClick={() => setActiveListing(null)}
                 aria-label="Close floor plan modal"
-                className="cursor-pointer border border-white/15 p-2 text-[#A59E92] hover:border-[#A87C4F] hover:text-[#F4F0E8]"
+                className="cursor-pointer border border-white/15 p-2 text-[#A3B1C2] hover:border-[#9DB8D9] hover:text-[#F7F8FA]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1480,27 +1371,27 @@ export default function KiboExperience() {
                   alt={activeListing.name}
                   className="aspect-[4/3] w-full border border-white/10 object-cover"
                 />
-                <p className="mt-4 text-sm leading-relaxed text-[#B5AEA2]">
+                <p className="mt-4 text-sm leading-relaxed text-[#B6C2D0]">
                   {activeListing.architectNote}
                 </p>
                 <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/10 pt-4 font-mono-tabular text-xs">
                   <div>
-                    <span className="block text-[9px] text-[#A59E92] uppercase">Guide Price</span>
-                    <span className="text-sm font-semibold text-[#F4F0E8]">
+                    <span className="block text-[13px] text-[#A3B1C2] font-medium ">Guide Price</span>
+                    <span className="text-sm font-semibold text-[#F7F8FA]">
                       {formatKsh(activeListing.priceKsh)}
                     </span>
-                    <span className="block text-[11px] text-[#C89763]">
+                    <span className="block text-[11px] text-[#C3D5EA]">
                       {formatUsd(activeListing.priceUsd)}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[9px] text-[#A59E92] uppercase">
+                    <span className="block text-[13px] text-[#A3B1C2] font-medium ">
                       Projected Yield
                     </span>
-                    <span className="text-sm font-semibold text-[#F4F0E8]">
+                    <span className="text-sm font-semibold text-[#F7F8FA]">
                       {activeListing.yieldPct} Net p.a.
                     </span>
-                    <span className="block text-[11px] text-[#A59E92]">
+                    <span className="block text-[11px] text-[#A3B1C2]">
                       {activeListing.completion}
                     </span>
                   </div>
@@ -1509,32 +1400,32 @@ export default function KiboExperience() {
 
               <div className="flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 font-mono-tabular text-[10px] tracking-[0.22em] text-[#C89763] uppercase">
+                  <div className="flex items-center gap-2 font-mono-tabular text-[13px] text-[#C3D5EA] font-medium ">
                     <Compass className="h-3.5 w-3.5" />
                     Architectural Floor Plate ({activeListing.areaSqm} sq m)
                   </div>
 
                   {/* Schematic Architectural Room Breakdown */}
-                  <div className="mt-3 divide-y divide-white/10 border border-white/10 bg-[#171614]">
+                  <div className="mt-3 divide-y divide-white/10 border border-white/10 bg-[#16283F]">
                     {activeListing.floorPlanRooms.map((room) => (
                       <div
                         key={room.label}
                         className="flex items-center justify-between px-3.5 py-2.5 text-xs"
                       >
-                        <span className="text-[#D8D2C7]">{room.label}</span>
-                        <span className="font-mono-tabular text-[#C89763]">{room.size}</span>
+                        <span className="text-[#D5DDE7]">{room.label}</span>
+                        <span className="font-mono-tabular text-[#C3D5EA]">{room.size}</span>
                       </div>
                     ))}
                   </div>
 
                   <div className="mt-5">
-                    <span className="font-mono-tabular text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+                    <span className="font-mono-tabular text-[13px] text-[#A3B1C2] font-medium ">
                       Signature Specifications
                     </span>
-                    <ul className="mt-2.5 space-y-1.5 text-xs text-[#D8D2C7]">
+                    <ul className="mt-2.5 space-y-1.5 text-xs text-[#D5DDE7]">
                       {activeListing.features.map((f) => (
                         <li key={f} className="flex items-center gap-2">
-                          <Check className="h-3.5 w-3.5 shrink-0 text-[#A87C4F]" />
+                          <Check className="h-3.5 w-3.5 shrink-0 text-[#9DB8D9]" />
                           <span>{f}</span>
                         </li>
                       ))}
@@ -1545,7 +1436,7 @@ export default function KiboExperience() {
                 <button
                   type="button"
                   onClick={() => handleBookFromListing(activeListing)}
-                  className="mt-6 flex w-full cursor-pointer items-center justify-between bg-[#A87C4F] px-5 py-3.5 font-mono-tabular text-[11px] font-semibold tracking-[0.18em] text-[#121211] uppercase transition hover:bg-[#C89763]"
+                  className="mt-6 flex w-full cursor-pointer items-center justify-between bg-[#9DB8D9] px-5 py-3.5 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA]"
                 >
                   <span>Book Private Viewing</span>
                   <ArrowRight className="h-4 w-4" />

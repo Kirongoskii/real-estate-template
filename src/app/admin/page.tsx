@@ -35,9 +35,9 @@ const STATUSES = ["All", "Pending", "Confirmed", "Toured", "Offer Made", "Closed
 const STATUS_BADGE: Record<ViewingRecord["status"], string> = {
   Pending: "border-amber-500/40 bg-amber-500/15 text-amber-300",
   Confirmed: "border-sky-400/40 bg-sky-400/15 text-sky-300",
-  Toured: "border-[#A87C4F]/60 bg-[#A87C4F]/20 text-[#E4C29A]",
+  Toured: "border-[#9DB8D9]/60 bg-[#9DB8D9]/20 text-[#C3D5EA]",
   "Offer Made": "border-emerald-400/40 bg-emerald-400/15 text-emerald-300",
-  Closed: "border-white/25 bg-white/10 text-[#F4F0E8]",
+  Closed: "border-white/25 bg-white/10 text-[#F7F8FA]",
 };
 
 export default function AdminDashboardPage() {
@@ -151,23 +151,23 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#121211] text-[#F4F0E8]">
-      <header className="border-b border-white/10 bg-[#171614]">
+    <div className="min-h-screen bg-[#0F1F33] text-[#F7F8FA]">
+      <header className="border-b border-white/10 bg-[#16283F]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 border border-white/15 px-3 py-1.5 font-mono-tabular text-[10px] tracking-[0.18em] text-[#D8D2C7] uppercase transition hover:border-[#A87C4F] hover:text-[#F4F0E8]"
+              className="inline-flex items-center gap-2 border border-white/15 px-3 py-1.5 font-mono-tabular text-[13px] text-[#D5DDE7] transition hover:border-[#9DB8D9] hover:text-[#F7F8FA] font-medium"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Live Site
             </Link>
             <div>
-              <span className="font-mono-tabular block text-[9px] tracking-[0.26em] text-[#A87C4F] uppercase">
+              <span className="font-mono-tabular block text-[13px] text-[#9DB8D9] font-medium ">
                 Kibo Residences · Sales Operations
               </span>
-              <h1 className="font-display text-2xl font-light text-[#F4F0E8]">
-                Viewings &amp; Property Leads CRM
+              <h1 className="font-display text-2xl font-light text-[#F7F8FA]">
+                Viewings and enquiries
               </h1>
             </div>
           </div>
@@ -176,7 +176,7 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={loadViewings}
-              className="inline-flex cursor-pointer items-center gap-2 border border-white/15 px-3.5 py-2 font-mono-tabular text-[10px] tracking-[0.18em] text-[#D8D2C7] uppercase transition hover:border-[#A87C4F]"
+              className="inline-flex cursor-pointer items-center gap-2 border border-white/15 px-3.5 py-2 font-mono-tabular text-[13px] text-[#D5DDE7] transition hover:border-[#9DB8D9] font-medium"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
               Refresh
@@ -184,7 +184,7 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={exportCsv}
-              className="inline-flex cursor-pointer items-center gap-2 bg-[#A87C4F] px-4 py-2 font-mono-tabular text-[10px] font-semibold tracking-[0.18em] text-[#121211] uppercase transition hover:bg-[#C89763]"
+              className="inline-flex cursor-pointer items-center gap-2 bg-[#9DB8D9] px-4 py-2 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA]"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -196,42 +196,42 @@ export default function AdminDashboardPage() {
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* KPI Strip */}
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="border border-white/10 bg-[#171614] p-5">
-            <div className="flex items-center justify-between font-mono-tabular text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+          <div className="border border-white/10 bg-[#16283F] p-5">
+            <div className="flex items-center justify-between font-mono-tabular text-[13px] text-[#A3B1C2] font-medium ">
               <span>Total Viewings</span>
-              <Calendar className="h-4 w-4 text-[#A87C4F]" />
+              <Calendar className="h-4 w-4 text-[#9DB8D9]" />
             </div>
-            <div className="font-mono-tabular mt-2 text-3xl font-semibold text-[#F4F0E8]">
+            <div className="font-mono-tabular mt-2 text-3xl font-semibold text-[#F7F8FA]">
               {kpis.total}
             </div>
           </div>
 
-          <div className="border border-white/10 bg-[#171614] p-5">
-            <div className="flex items-center justify-between font-mono-tabular text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+          <div className="border border-white/10 bg-[#16283F] p-5">
+            <div className="flex items-center justify-between font-mono-tabular text-[13px] text-[#A3B1C2] font-medium ">
               <span>Active / Confirmed</span>
-              <Building2 className="h-4 w-4 text-[#A87C4F]" />
+              <Building2 className="h-4 w-4 text-[#9DB8D9]" />
             </div>
-            <div className="font-mono-tabular mt-2 text-3xl font-semibold text-[#C89763]">
+            <div className="font-mono-tabular mt-2 text-3xl font-semibold text-[#C3D5EA]">
               {kpis.confirmed}
             </div>
           </div>
 
-          <div className="border border-white/10 bg-[#171614] p-5">
-            <div className="flex items-center justify-between font-mono-tabular text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+          <div className="border border-white/10 bg-[#16283F] p-5">
+            <div className="flex items-center justify-between font-mono-tabular text-[13px] text-[#A3B1C2] font-medium ">
               <span>Pipeline Value</span>
-              <TrendingUp className="h-4 w-4 text-[#A87C4F]" />
+              <TrendingUp className="h-4 w-4 text-[#9DB8D9]" />
             </div>
-            <div className="font-mono-tabular mt-2 truncate text-2xl font-semibold text-[#F4F0E8] sm:text-3xl">
+            <div className="font-mono-tabular mt-2 truncate text-2xl font-semibold text-[#F7F8FA] sm:text-3xl">
               {formatKshCompact(kpis.pipelineKsh)}
             </div>
           </div>
 
-          <div className="border border-white/10 bg-[#171614] p-5">
-            <div className="flex items-center justify-between font-mono-tabular text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+          <div className="border border-white/10 bg-[#16283F] p-5">
+            <div className="flex items-center justify-between font-mono-tabular text-[13px] text-[#A3B1C2] font-medium ">
               <span>Hot Off-Plan Leads</span>
-              <span className="h-2 w-2 rounded-full bg-[#C89763]" />
+              <span className="h-2 w-2 rounded-full bg-[#C3D5EA]" />
             </div>
-            <div className="font-mono-tabular mt-2 text-3xl font-semibold text-[#F4F0E8]">
+            <div className="font-mono-tabular mt-2 text-3xl font-semibold text-[#F7F8FA]">
               {kpis.offPlan}
             </div>
           </div>
@@ -245,10 +245,10 @@ export default function AdminDashboardPage() {
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`cursor-pointer border px-3 py-1.5 font-mono-tabular text-[10px] tracking-[0.16em] uppercase transition ${
+                className={`cursor-pointer border px-3 py-1.5 font-mono-tabular text-[13px] transition font-medium ${
                   statusFilter === st
-                    ? "border-[#A87C4F] bg-[#A87C4F] text-[#121211] font-semibold"
-                    : "border-white/15 bg-[#171614] text-[#B5AEA2] hover:border-[#A87C4F]/60"
+                    ? "border-[#9DB8D9] bg-[#9DB8D9] text-[#0F1F33] font-semibold"
+                    : "border-white/15 bg-[#16283F] text-[#B6C2D0] hover:border-[#9DB8D9]/60"
                 }`}
               >
                 {st}
@@ -257,22 +257,22 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#7A7368]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#6B7888]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search ref, client, residence..."
-              className="w-full border border-white/15 bg-[#171614] py-2 pr-3 pl-9 text-sm text-[#F4F0E8] placeholder:text-[#7A7368] focus:border-[#A87C4F] focus:outline-none"
+              className="w-full border border-white/15 bg-[#16283F] py-2 pr-3 pl-9 text-sm text-[#F7F8FA] placeholder:text-[#6B7888] focus:border-[#9DB8D9] focus:outline-none"
             />
           </div>
         </div>
 
         {/* Desktop Table */}
-        <div className="mt-6 hidden overflow-x-auto border border-white/10 bg-[#171614] md:block">
+        <div className="mt-6 hidden overflow-x-auto border border-white/10 bg-[#16283F] md:block">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 bg-[#121211] font-mono-tabular text-[10px] tracking-[0.2em] text-[#A59E92] uppercase">
+              <tr className="border-b border-white/10 bg-[#0F1F33] font-mono-tabular text-[13px] text-[#A3B1C2] font-medium ">
                 <th className="px-4 py-3.5">Ref</th>
                 <th className="px-4 py-3.5">Client</th>
                 <th className="px-4 py-3.5">Residence &amp; Tier</th>
@@ -284,29 +284,29 @@ export default function AdminDashboardPage() {
             <tbody className="divide-y divide-white/10">
               {filtered.map((v) => (
                 <tr key={v.id} className="transition hover:bg-white/[0.02]">
-                  <td className="px-4 py-4 font-mono-tabular text-xs font-medium text-[#C89763] whitespace-nowrap">
+                  <td className="px-4 py-4 font-mono-tabular text-xs font-medium text-[#C3D5EA] whitespace-nowrap">
                     {v.ref_code}
                   </td>
                   <td className="px-4 py-4">
-                    <div className="font-medium text-[#F4F0E8]">{v.client_name}</div>
-                    <div className="font-mono-tabular text-[11px] text-[#A59E92]">{v.phone}</div>
-                    <div className="text-[11px] text-[#7A7368]">{v.email}</div>
+                    <div className="font-medium text-[#F7F8FA]">{v.client_name}</div>
+                    <div className="font-mono-tabular text-[11px] text-[#A3B1C2]">{v.phone}</div>
+                    <div className="text-[11px] text-[#6B7888]">{v.email}</div>
                   </td>
                   <td className="px-4 py-4">
-                    <div className="font-medium text-[#F4F0E8]">{v.listing_name}</div>
-                    <div className="font-mono-tabular text-[11px] text-[#A87C4F]">
+                    <div className="font-medium text-[#F7F8FA]">{v.listing_name}</div>
+                    <div className="font-mono-tabular text-[11px] text-[#9DB8D9]">
                       {v.residence_tier}
                     </div>
                   </td>
                   <td className="px-4 py-4 font-mono-tabular text-xs whitespace-nowrap">
-                    <div className="text-[#F4F0E8]">{v.preferred_date}</div>
-                    <div className="text-[#A59E92]">{v.preferred_slot}</div>
+                    <div className="text-[#F7F8FA]">{v.preferred_date}</div>
+                    <div className="text-[#A3B1C2]">{v.preferred_slot}</div>
                   </td>
                   <td className="px-4 py-4">
-                    <div className="font-mono-tabular text-xs font-semibold text-[#F4F0E8]">
+                    <div className="font-mono-tabular text-xs font-semibold text-[#F7F8FA]">
                       {formatKsh(v.budget_ksh)}
                     </div>
-                    <div className="text-[11px] text-[#A59E92]">{v.financing_type}</div>
+                    <div className="text-[11px] text-[#A3B1C2]">{v.financing_type}</div>
                   </td>
                   <td className="px-4 py-4 whitespace-nowrap">
                     <select
@@ -319,7 +319,7 @@ export default function AdminDashboardPage() {
                       className={`cursor-pointer border px-2.5 py-1.5 font-mono-tabular text-[11px] focus:outline-none ${STATUS_BADGE[v.status]}`}
                     >
                       {STATUSES.filter((s) => s !== "All").map((st) => (
-                        <option key={st} value={st} className="bg-[#121211] text-[#F4F0E8]">
+                        <option key={st} value={st} className="bg-[#0F1F33] text-[#F7F8FA]">
                           {st}
                         </option>
                       ))}
@@ -329,7 +329,7 @@ export default function AdminDashboardPage() {
               ))}
               {!loading && filtered.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-10 text-center text-sm text-[#A59E92]">
+                  <td colSpan={6} className="px-4 py-10 text-center text-sm text-[#A3B1C2]">
                     No viewing records match your filter.
                   </td>
                 </tr>
@@ -341,9 +341,9 @@ export default function AdminDashboardPage() {
         {/* Mobile Card View */}
         <div className="mt-6 space-y-4 md:hidden">
           {filtered.map((v) => (
-            <div key={v.id} className="border border-white/10 bg-[#171614] p-4">
+            <div key={v.id} className="border border-white/10 bg-[#16283F] p-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-tabular text-xs font-semibold text-[#C89763]">
+                <span className="font-mono-tabular text-xs font-semibold text-[#C3D5EA]">
                   {v.ref_code}
                 </span>
                 <select
@@ -356,21 +356,21 @@ export default function AdminDashboardPage() {
                   className={`border px-2 py-1 font-mono-tabular text-[10px] ${STATUS_BADGE[v.status]}`}
                 >
                   {STATUSES.filter((s) => s !== "All").map((st) => (
-                    <option key={st} value={st} className="bg-[#121211] text-[#F4F0E8]">
+                    <option key={st} value={st} className="bg-[#0F1F33] text-[#F7F8FA]">
                       {st}
                     </option>
                   ))}
                 </select>
               </div>
-              <div className="mt-2 font-medium text-[#F4F0E8]">{v.client_name}</div>
-              <div className="font-mono-tabular text-xs text-[#A59E92]">{v.phone}</div>
+              <div className="mt-2 font-medium text-[#F7F8FA]">{v.client_name}</div>
+              <div className="font-mono-tabular text-xs text-[#A3B1C2]">{v.phone}</div>
               <div className="mt-3 border-t border-white/10 pt-3 text-xs">
-                <div className="text-[#F4F0E8]">{v.listing_name}</div>
-                <div className="mt-1 flex justify-between font-mono-tabular text-[11px] text-[#A59E92]">
+                <div className="text-[#F7F8FA]">{v.listing_name}</div>
+                <div className="mt-1 flex justify-between font-mono-tabular text-[11px] text-[#A3B1C2]">
                   <span>
                     {v.preferred_date} · {v.preferred_slot}
                   </span>
-                  <span className="text-[#C89763]">{formatKshCompact(v.budget_ksh)}</span>
+                  <span className="text-[#C3D5EA]">{formatKshCompact(v.budget_ksh)}</span>
                 </div>
               </div>
             </div>
