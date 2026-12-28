@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -211,8 +211,39 @@ export default function KiboExperience() {
     document.getElementById("viewing")?.scrollIntoView({ behavior: "smooth" });
   }
 
+  const viewStep1Ref = useRef<HTMLDivElement>(null);
+
+  const validateViewStep1 = (): boolean => {
+    const container = viewStep1Ref.current;
+    if (!container) return true;
+    const controls = Array.from(
+      container.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")
+    );
+    for (const el of controls) {
+      if (!el.checkValidity()) {
+        el.reportValidity();
+        el.focus();
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const advanceViewStep = () => {
+    if (validateViewStep1()) setViewStep(2);
+  };
+
   async function handleViewingSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (viewStep === 1) {
+      advanceViewStep();
+      return;
+    }
+    if (!validateViewStep1()) {
+      setViewStep(1);
+      setTimeout(() => validateViewStep1(), 0);
+      return;
+    }
     setSubmitError("");
     setSubmitting(true);
 
@@ -1066,37 +1097,60 @@ export default function KiboExperience() {
                     </strong>{" "}
                     has been received by our sales team.
                   </p>
+                  <div className="border border-white/12 bg-[#0F1F33]/60 p-4 text-[13px] leading-relaxed text-[#B6C2D0]">
+                    <p className="font-semibold text-[#F7F8FA]">What happens next</p>
+                    <ul className="mt-1.5 space-y-1">
+                      <li>1. Keep reference <strong className="font-mono-tabular text-[#C3D5EA]">{confirmation.refCode}</strong> handy for your viewing.</li>
+                      <li>2. Our sales team has your request and you can confirm directly on WhatsApp below.</li>
+                    </ul>
+                  </div>
                   <div className="flex flex-wrap gap-3">
                     <a
                       href={confirmation.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#9DB8D9] px-5 py-3 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA]"
+                      className="inline-flex items-center gap-2 bg-[#9DB8D9] px-5 py-3 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition-all hover:bg-[#C3D5EA] active:scale-[0.98]"
                     >
                       Confirm on WhatsApp
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                     <button
                       type="button"
-                      onClick={() => setConfirmation(null)}
-                      className="cursor-pointer border border-white/20 px-5 py-3 font-mono-tabular text-[13px] text-[#F7F8FA] transition hover:border-[#9DB8D9] font-medium"
+                      onClick={() => { setConfirmation(null); setViewStep(1); }}
+                      className="cursor-pointer border border-white/20 px-5 py-3 font-mono-tabular text-[13px] text-[#F7F8FA] transition-all hover:border-[#9DB8D9] active:scale-[0.98] font-medium"
                     >
                       Book Another Tour
                     </button>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleViewingSubmit} className="space-y-5">
+                <form
+                  onSubmit={handleViewingSubmit}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && viewStep === 1 && (e.target as HTMLElement).tagName !== "TEXTAREA" && (e.target as HTMLElement).tagName !== "BUTTON") {
+                      e.preventDefault();
+                      advanceViewStep();
+                    }
+                  }}
+                  onInvalidCapture={(e) => {
+                    if (viewStep === 2 && viewStep1Ref.current?.contains(e.target as Node)) {
+                      e.preventDefault();
+                      const target = e.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+                      setViewStep(1);
+                      setTimeout(() => { target.reportValidity(); target.focus(); }, 0);
+                    }
+                  }}
+                  className="space-y-5"
+                >
                   <div>
                     <div className="flex items-center justify-between text-[12px] font-medium text-[#A3B1C2]">
                       <span>Step {viewStep} of 2 · {viewStep === 1 ? "Residence & schedule" : "Your contact details"}</span>
-                      <span className="font-mono-tabular text-[#C3D5EA]">{viewStep === 1 ? "40%" : "82%"}</span>
                     </div>
-                    <div className="mt-2 h-1.5 w-full overflow-hidden bg-white/10" role="progressbar" aria-valuenow={viewStep === 1 ? 40 : 82} aria-valuemin={0} aria-valuemax={100}>
-                      <div className="h-full bg-[#C3D5EA] transition-all duration-300" style={{ width: viewStep === 1 ? "40%" : "82%" }} />
+                    <div className="mt-2 h-1.5 w-full overflow-hidden bg-white/10" role="progressbar" aria-valuenow={viewStep} aria-valuemin={1} aria-valuemax={2} aria-valuetext={`Step ${viewStep} of 2`}>
+                      <div className="h-full bg-[#C3D5EA] transition-all duration-300" style={{ width: viewStep === 1 ? "35%" : "80%" }} />
                     </div>
                   </div>
-                  <div className={viewStep === 1 ? "space-y-5" : "hidden"}>
+                  <div ref={viewStep1Ref} className={viewStep === 1 ? "space-y-5" : "hidden"}>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="font-mono-tabular block text-[13px] text-[#9DB8D9] font-medium ">
@@ -1134,7 +1188,7 @@ export default function KiboExperience() {
 
                   <button
                     type="button"
-                    onClick={() => setViewStep(2)}
+                    onClick={advanceViewStep}
                     data-step-next
                     className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 bg-[#F7F8FA] px-6 py-3.5 text-[14px] font-semibold text-[#0F1F33] transition-all hover:bg-[#C3D5EA] active:scale-[0.98]"
                   >
