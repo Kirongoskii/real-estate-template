@@ -257,11 +257,7 @@ export default function KiboExperience() {
   return (
     <div className="min-h-screen bg-[#0F1F33] text-[#F7F8FA]">
       <header
-        className={`fixed top-0 right-0 left-0 z-40 transition-colors duration-300 ${
-          scrolled || mobileNavOpen
-            ? "border-b border-white/10 bg-[#0F1F33]"
-            : "border-b border-white/10 bg-gradient-to-b from-[#0F1F33]/85 to-transparent"
-        }`}
+        className="fixed top-0 right-0 left-0 z-40 border-b border-white/10 bg-[#0F1F33] transition-colors duration-300"
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="#top" className="flex shrink-0 items-center gap-2.5">
