@@ -30,6 +30,7 @@ import {
   type ResidenceTierId,
 } from "@/lib/properties";
 import AiConcierge from "@/components/AiConcierge";
+import { MobileStickyCta } from "@/components/MobileStickyCta";
 
 const TIER_PHOTOS: Record<ResidenceTierId, string> = {
   "Garden Townhouses": "/images/karen-villa.webp",
@@ -102,6 +103,7 @@ export default function KiboExperience() {
   const [viewingBudget, setViewingBudget] = useState<number>(42000000);
   const [financingType, setFinancingType] = useState("Developer Off-Plan (0%)");
   const [viewingNotes, setViewingNotes] = useState("");
+  const [viewStep, setViewStep] = useState<1 | 2>(1);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [confirmation, setConfirmation] = useState<{
@@ -1085,6 +1087,16 @@ export default function KiboExperience() {
                 </div>
               ) : (
                 <form onSubmit={handleViewingSubmit} className="space-y-5">
+                  <div>
+                    <div className="flex items-center justify-between text-[12px] font-medium text-[#A3B1C2]">
+                      <span>Step {viewStep} of 2 · {viewStep === 1 ? "Residence & schedule" : "Your contact details"}</span>
+                      <span className="font-mono-tabular text-[#C3D5EA]">{viewStep === 1 ? "40%" : "82%"}</span>
+                    </div>
+                    <div className="mt-2 h-1.5 w-full overflow-hidden bg-white/10" role="progressbar" aria-valuenow={viewStep === 1 ? 40 : 82} aria-valuemin={0} aria-valuemax={100}>
+                      <div className="h-full bg-[#C3D5EA] transition-all duration-300" style={{ width: viewStep === 1 ? "40%" : "82%" }} />
+                    </div>
+                  </div>
+                  <div className={viewStep === 1 ? "space-y-5" : "hidden"}>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="font-mono-tabular block text-[13px] text-[#9DB8D9] font-medium ">
@@ -1120,6 +1132,16 @@ export default function KiboExperience() {
                     </div>
                   </div>
 
+                  <button
+                    type="button"
+                    onClick={() => setViewStep(2)}
+                    data-step-next
+                    className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 bg-[#F7F8FA] px-6 py-3.5 text-[14px] font-semibold text-[#0F1F33] transition-all hover:bg-[#C3D5EA] active:scale-[0.98]"
+                  >
+                    Continue to contact &amp; schedule <ArrowRight className="h-4 w-4" />
+                  </button>
+                  </div>
+                  <div className={viewStep === 2 ? "space-y-5" : "hidden"}>
                   <div className="grid gap-4 sm:grid-cols-3">
                     <div>
                       <label className="font-mono-tabular block text-[13px] text-[#A3B1C2] font-medium ">
@@ -1226,18 +1248,28 @@ export default function KiboExperience() {
                     </div>
                   )}
 
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="flex w-full cursor-pointer items-center justify-between bg-[#F7F8FA] px-6 py-3.5 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA] disabled:opacity-50"
-                  >
-                    <span>
-                      {submitting
-                        ? "Confirming Private Viewing..."
-                        : `Confirm Private Viewing · ${formatKshCompact(viewingBudget)}`}
-                    </span>
-                    <Calendar className="h-4 w-4" />
-                  </button>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setViewStep(1)}
+                      className="min-h-[48px] cursor-pointer border border-white/20 px-4 text-[13.5px] font-medium text-[#F7F8FA] hover:border-[#C3D5EA]"
+                    >
+                      ← Back
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="flex min-h-[48px] flex-1 cursor-pointer items-center justify-between bg-[#F7F8FA] px-6 py-3.5 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition-all hover:bg-[#C3D5EA] active:scale-[0.98] disabled:opacity-50"
+                    >
+                      <span>
+                        {submitting
+                          ? "Confirming Private Viewing..."
+                          : `Confirm Private Viewing · ${formatKshCompact(viewingBudget)}`}
+                      </span>
+                      <Calendar className="h-4 w-4" />
+                    </button>
+                  </div>
+                  </div>
                 </form>
               )}
             </div>
@@ -1441,6 +1473,7 @@ export default function KiboExperience() {
       )}
 
       {/* AI PROPERTY CONCIERGE DRAWER (TRIGGERED CLEANLY FROM HEADER & FOOTER) */}
+      <MobileStickyCta hidden={conciergeOpen || mobileNavOpen} />
       <AiConcierge
         open={conciergeOpen}
         onClose={() => setConciergeOpen(false)}
