@@ -16,7 +16,7 @@ const jakarta = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Kibo Residences — Architectural Residences & Villas | Nairobi",
+  title: "Apartments & villas for sale in Nairobi | Kibo Residences",
   description:
     "Luxury monolithic limestone residences, sky suites, duplex penthouses, and Karen garden villas across Westlands, Karen, Kilimani, and Lavington, Nairobi.",
 };

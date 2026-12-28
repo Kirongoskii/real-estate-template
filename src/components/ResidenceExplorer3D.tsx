@@ -550,7 +550,7 @@ export default function ResidenceExplorer3D({
 
       {/* Subtle architectural HUD overlays */}
       <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 border border-white/15 bg-[#121211]/80 px-3 py-1.5 backdrop-blur-sm">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#C89763] animate-bronze-pulse" />
+        
         <span className="font-mono-tabular text-[10px] tracking-[0.22em] text-[#F4F0E8] uppercase">
           Interactive 3D Maquette · Drag to Orbit · Click Tier
         </span>

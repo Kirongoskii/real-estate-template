@@ -229,7 +229,7 @@ export default function AdminDashboardPage() {
           <div className="border border-white/10 bg-[#16283F] p-5">
             <div className="flex items-center justify-between font-mono-tabular text-[13px] text-[#A3B1C2] font-medium ">
               <span>Hot Off-Plan Leads</span>
-              <span className="h-2 w-2 rounded-full bg-[#C3D5EA]" />
+              
             </div>
             <div className="font-mono-tabular mt-2 text-3xl font-semibold text-[#F7F8FA]">
               {kpis.offPlan}

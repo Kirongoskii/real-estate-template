@@ -332,48 +332,45 @@ export default function KiboExperience() {
         )}
       </header>
 
-      {/* FULL-BLEED CINEMATIC HERO — CRISPLY FRAMED AT 1024x540 & 390x844 */}
+      {/* ARCHITECTURAL MONOGRAPH HERO */}
       <section
         id="top"
-        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#0F1F33] pt-16"
+        className="relative w-full bg-[#F4F3EF] pt-24 text-[#0F1F33]"
       >
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <img
-            src="/images/hero-residence.webp"
-            alt="Kibo Residences monolithic limestone and glass twilight exterior in Nairobi"
-            className="h-full w-full object-cover object-center animate-ken-burns"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1F33] via-[#0F1F33]/55 to-[#0F1F33]/45" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1F33]/85 via-[#0F1F33]/30 to-transparent" />
-        </div>
+        <div className="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 lg:px-8 lg:pb-10">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="text-[13px] font-semibold text-[#2E5278]">
+                Westlands · Karen · Lavington · Kilimani
+              </p>
+              <h1 className="mt-2 font-display text-[clamp(2.25rem,4.4vw,3.9rem)] leading-[1.04] font-normal tracking-[-0.02em] text-[#0F1F33]">
+                Apartments and garden villas across Nairobi&apos;s established neighbourhoods.
+              </h1>
+            </div>
+            <div className="lg:col-span-5 lg:pl-6">
+              <p className="text-[15px] leading-relaxed text-[#3D4E63]">
+                Two- to four-bedroom residences starting from{" "}
+                <span className="font-mono-tabular font-semibold text-[#0F1F33]">KSh 18.5M</span>, with a 0% interest 24-month developer payment plan.
+              </p>
+              <div className="mt-5">
+                <a
+                  href="#residences"
+                  className="inline-flex items-center gap-2.5 bg-[#0F1F33] px-6 py-3.5 text-[14px] font-semibold text-[#F7F8FA] transition hover:bg-[#1E3A5F]"
+                >
+                  Browse available homes
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-6 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <h1 className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.02] font-normal tracking-[-0.025em] text-[#F7F8FA]">
-              Homes built to last in Nairobi.
-            </h1>
-
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#D5DDE7] sm:text-base">
-              Apartments and villas in Westlands, Karen, Lavington and Kilimani, from{" "}
-              <span className="font-mono-tabular font-medium text-[#F7F8FA]">KSh 18.5M</span> with a 0% interest
-              24-month payment plan.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href="#residences"
-                className="inline-flex items-center gap-2.5 bg-[#F7F8FA] px-6 py-3.5 text-[14px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA]"
-              >
-                View homes
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <button
-                type="button"
-                onClick={() => setConciergeOpen(true)}
-                className="inline-flex cursor-pointer items-center py-2 text-[14px] font-medium text-[#F7F8FA] underline decoration-white/40 underline-offset-[6px] transition hover:decoration-white"
-              >
-                Ask a question
-              </button>
+          <div className="mt-8 overflow-hidden bg-[#0F1F33]">
+            <div className="relative aspect-[16/7] min-h-[240px] w-full">
+              <img
+                src="/images/hero-residence.webp"
+                alt="Kibo Residences monolithic limestone and glass twilight exterior in Nairobi"
+                className="h-full w-full object-cover object-center"
+              />
             </div>
           </div>
         </div>
