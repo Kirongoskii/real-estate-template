@@ -362,142 +362,104 @@ export default function KiboExperience() {
         )}
       </header>
 
-      {/* ARCHITECTURAL MONOGRAPH HERO */}
+      {/* ARCHITECTURAL MONOGRAPH HERO — LIGHT LIMESTONE */}
       <section
         id="top"
-        className="relative flex min-h-[96svh] w-full flex-col justify-between overflow-hidden bg-[#0B1523] text-[#F7F6F2]"
+        className="bg-[#F6F5F1] pt-24 pb-12 text-[#0F1F33] sm:pt-28 lg:pt-32"
       >
-        <div className="pointer-events-none absolute inset-0">
-          <img
-            src="/images/hero-residence.webp"
-            alt="Kibo Residences monolithic limestone and glass twilight exterior in Nairobi"
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1523]/94 via-[#0B1523]/48 to-[#0B1523]/45" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1523]/80 via-[#0B1523]/30 to-transparent" />
-        </div>
-
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pb-10 pt-32 sm:px-6 lg:px-8 lg:pb-12">
-          <div className="max-w-4xl">
-            <p className="text-[13.5px] font-medium text-[#D9B675]">
-              Westlands · Karen · Lavington · Kilimani
-            </p>
-            <h1 className="mt-4 font-display text-[clamp(3.1rem,6.8vw,6.1rem)] leading-[0.93] font-normal tracking-[-0.03em] text-[#F7F6F2] drop-shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
-              Apartments and garden villas across Nairobi.
-            </h1>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-end gap-8 pb-10 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <p className="font-mono-tabular text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#2F5480]">
+                Westlands · Karen · Lavington · Kilimani
+              </p>
+              <h1 className="mt-4 font-display text-[clamp(2.9rem,5.6vw,5.2rem)] leading-[0.95] font-normal tracking-[-0.03em] text-[#0F1F33]">
+                Apartments and garden villas across Nairobi.
+              </h1>
+            </div>
+            <div className="flex flex-col items-start gap-5 lg:col-span-4 lg:pb-1">
+              <p className="text-[15.5px] leading-relaxed text-[#3B4C61]">
+                Two- to four-bedroom residences starting from KSh 18.5M, with a 0% interest 24-month developer payment plan.
+              </p>
               <a
                 href="#residences"
-                className="inline-flex items-center gap-2.5 bg-[#F4EFE6] px-8 py-4 text-[15px] font-semibold text-[#0B1523] transition hover:bg-[#D9B675]"
+                className="inline-flex items-center gap-2.5 bg-[#0F1F33] px-7 py-3.5 text-[14.5px] font-semibold text-[#F7F8FA] transition hover:bg-[#1E3B5C]"
               >
                 Browse available homes
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <p className="text-[15px] text-[#F7F6F2]/80">
-                From KSh 18.5M · 0% interest 24-month developer plan
-              </p>
             </div>
           </div>
-        </div>
 
-        {/* Integrated Bottom Quick Property Finder Strip */}
-        <div className="relative z-10 border-t border-white/15 bg-[#0F1F33]/90 backdrop-blur-md">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-white/10 px-4 sm:grid-cols-4 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
-            <div className="py-3 pr-3 sm:px-4">
-              <label
-                htmlFor="hero-location"
-                className="font-mono-tabular block text-[13px] text-[#9DB8D9] font-medium "
-              >
-                Location
-              </label>
-              <select
-                id="hero-location"
-                value={locationFilter}
-                onChange={(e) => setLocationFilter(e.target.value)}
-                className="mt-1 w-full bg-transparent text-xs font-medium text-[#F7F8FA] focus:outline-none sm:text-sm"
-              >
-                <option value="All" className="bg-[#0F1F33]">
-                  All areas
-                </option>
-                <option value="Westlands" className="bg-[#0F1F33]">
-                  Westlands / Riverside
-                </option>
-                <option value="Karen" className="bg-[#0F1F33]">
-                  Karen (Mbagathi Ridge)
-                </option>
-                <option value="Lavington" className="bg-[#0F1F33]">
-                  Lavington
-                </option>
-                <option value="Kilimani" className="bg-[#0F1F33]">
-                  Kilimani
-                </option>
-              </select>
-            </div>
+          <div className="overflow-hidden border border-[#0F1F33]/12 bg-[#0F1F33] shadow-[0_24px_60px_-28px_rgba(15,31,51,0.28)]">
+            <img
+              src="/images/hero-residence.webp"
+              alt="Kibo Residences monolithic limestone and glass twilight exterior in Nairobi"
+              className="aspect-[16/9] max-h-[540px] w-full object-cover object-center"
+            />
+          </div>
 
-            <div className="py-3 pl-3 sm:px-4">
-              <label
-                htmlFor="hero-beds"
-                className="font-mono-tabular block text-[13px] text-[#9DB8D9] font-medium "
-              >
-                Bedrooms
-              </label>
-              <select
-                id="hero-beds"
-                value={bedroomFilter}
-                onChange={(e) => setBedroomFilter(e.target.value)}
-                className="mt-1 w-full bg-transparent text-xs font-medium text-[#F7F8FA] focus:outline-none sm:text-sm"
-              >
-                <option value="All" className="bg-[#0F1F33]">
-                  2 – 4 Bedrooms
-                </option>
-                <option value="2" className="bg-[#0F1F33]">
-                  2 Bedroom Suites
-                </option>
-                <option value="3" className="bg-[#0F1F33]">
-                  3 Bedroom Sky Suites
-                </option>
-                <option value="4" className="bg-[#0F1F33]">
-                  4 Bedroom Villas &amp; Duplex
-                </option>
-              </select>
-            </div>
-
-            <div className="py-3 pr-3 sm:px-4">
-              <label
-                htmlFor="hero-budget"
-                className="font-mono-tabular block text-[13px] text-[#9DB8D9] font-medium "
-              >
-                Budget (KSh)
-              </label>
-              <select
-                id="hero-budget"
-                value={budgetFilter}
-                onChange={(e) => setBudgetFilter(e.target.value)}
-                className="mt-1 w-full bg-transparent text-xs font-medium text-[#F7F8FA] focus:outline-none sm:text-sm"
-              >
-                <option value="All" className="bg-[#0F1F33]">
-                  KSh 18M – 90M+
-                </option>
-                <option value="under30" className="bg-[#0F1F33]">
-                  Under KSh 30M
-                </option>
-                <option value="30to60" className="bg-[#0F1F33]">
-                  KSh 30M – 60M
-                </option>
-                <option value="over60" className="bg-[#0F1F33]">
-                  Above KSh 60M
-                </option>
-              </select>
-            </div>
-
-            <div className="flex items-center justify-end py-2.5 pl-3 sm:pl-4">
-              <a
-                href="#residences"
-                className="flex w-full items-center justify-center gap-2 bg-[#F7F8FA] px-4 py-2.5 font-mono-tabular text-[13px] font-semibold text-[#0F1F33] transition hover:bg-[#C3D5EA]"
-              >
-                Show {filteredListings.length} homes
-                <ChevronRight className="h-3.5 w-3.5" />
-              </a>
+          {/* Integrated Quick Property Finder Strip */}
+          <div className="mt-5 border border-[#0F1F33]/15 bg-white">
+            <div className="grid grid-cols-2 divide-y divide-[#0F1F33]/10 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+              <div className="p-3.5 sm:px-5">
+                <label htmlFor="hero-location" className="font-mono-tabular block text-[12px] font-semibold uppercase tracking-[0.08em] text-[#2F5480]">
+                  Location
+                </label>
+                <select
+                  id="hero-location"
+                  value={locationFilter}
+                  onChange={(e) => setLocationFilter(e.target.value)}
+                  className="mt-1 w-full bg-transparent text-sm font-semibold text-[#0F1F33] focus:outline-none"
+                >
+                  <option value="All">All areas</option>
+                  <option value="Westlands">Westlands / Riverside</option>
+                  <option value="Karen">Karen (Mbagathi Ridge)</option>
+                  <option value="Lavington">Lavington</option>
+                  <option value="Kilimani">Kilimani</option>
+                </select>
+              </div>
+              <div className="p-3.5 sm:px-5">
+                <label htmlFor="hero-beds" className="font-mono-tabular block text-[12px] font-semibold uppercase tracking-[0.08em] text-[#2F5480]">
+                  Bedrooms
+                </label>
+                <select
+                  id="hero-beds"
+                  value={bedroomFilter}
+                  onChange={(e) => setBedroomFilter(e.target.value)}
+                  className="mt-1 w-full bg-transparent text-sm font-semibold text-[#0F1F33] focus:outline-none"
+                >
+                  <option value="All">2 – 4 Bedrooms</option>
+                  <option value="2">2 Bedroom Suites</option>
+                  <option value="3">3 Bedroom Sky Suites</option>
+                  <option value="4">4 Bedroom Villas &amp; Duplex</option>
+                </select>
+              </div>
+              <div className="p-3.5 sm:px-5">
+                <label htmlFor="hero-budget" className="font-mono-tabular block text-[12px] font-semibold uppercase tracking-[0.08em] text-[#2F5480]">
+                  Budget (KSh)
+                </label>
+                <select
+                  id="hero-budget"
+                  value={budgetFilter}
+                  onChange={(e) => setBudgetFilter(e.target.value)}
+                  className="mt-1 w-full bg-transparent text-sm font-semibold text-[#0F1F33] focus:outline-none"
+                >
+                  <option value="All">KSh 18M – 90M+</option>
+                  <option value="under30">Under KSh 30M</option>
+                  <option value="30to60">KSh 30M – 60M</option>
+                  <option value="over60">Above KSh 60M</option>
+                </select>
+              </div>
+              <div className="flex items-center justify-end p-3 sm:px-4">
+                <a
+                  href="#residences"
+                  className="flex w-full items-center justify-center gap-2 bg-[#0F1F33] px-4 py-3 font-mono-tabular text-[13px] font-semibold text-[#F7F8FA] transition hover:bg-[#1E3B5C]"
+                >
+                  Show {filteredListings.length} homes
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
