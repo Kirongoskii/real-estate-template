@@ -76,7 +76,6 @@ export default function KiboExperience() {
 
   // Quick finder & portfolio filters
   const [locationFilter, setLocationFilter] = useState<string>("All");
-  const [activeAreaIdx, setActiveAreaIdx] = useState<number>(0);
   const [bedroomFilter, setBedroomFilter] = useState<string>("All");
   const [budgetFilter, setBudgetFilter] = useState<string>("All");
   const [statusFilter, setStatusFilter] = useState<string>("All");
@@ -746,37 +745,48 @@ export default function KiboExperience() {
       </section>
 
       {/* CHAPTER 03: FULL-BLEED ROOFTOP SANCTUARY & AMENITIES (BASALT) */}
-      <section id="amenities" className="bg-[#0F1F33] py-20 lg:py-28">
+      <section id="amenities" className="border-y border-[#0F1F33]/10 bg-[#F3F0E9] py-20 text-[#0F1F33] lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <div className="relative overflow-hidden border border-white/10">
+          <div className="grid gap-6 border-b border-[#0F1F33]/20 pb-10 lg:grid-cols-12 lg:items-end">
+            <h2 className="font-display text-[clamp(2.6rem,5.4vw,5rem)] font-light leading-[1.0] tracking-[-0.025em] text-[#0F1F33] lg:col-span-8">
+              Everything residents need.
+            </h2>
+            <p className="max-w-sm text-[14.5px] leading-relaxed text-[#3F4C5C] lg:col-span-4 lg:justify-self-end">
+              Shared spaces and building services at Kibo Tower and the garden villas, planned with the same care as the homes themselves.
+            </p>
+          </div>
+
+          <div className="grid gap-12 pt-4 lg:grid-cols-12 lg:gap-16">
+            <ol className="lg:col-span-8">
+              {AMENITIES.map((a) => (
+                <li
+                  key={a.num}
+                  className="grid grid-cols-[2.4rem_1fr] gap-x-3 border-b border-[#0F1F33]/20 py-8 sm:grid-cols-[3.5rem_1fr] sm:gap-x-6 lg:py-10"
+                >
+                  <span className="pt-2 font-mono-tabular text-[13px] font-medium text-[#2F5480] sm:pt-3">{a.num}</span>
+                  <div className="grid gap-3 md:grid-cols-12 md:items-baseline md:gap-8">
+                    <h3 className="font-display text-[clamp(1.9rem,3.6vw,3.4rem)] font-light leading-[1.04] tracking-[-0.02em] text-[#0F1F33] md:col-span-7">
+                      {a.title}
+                    </h3>
+                    <p className="text-[14.5px] leading-relaxed text-[#3F4C5C] md:col-span-5">{a.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <figure className="lg:col-span-4">
+              <div className="relative overflow-hidden lg:sticky lg:top-24">
                 <img
                   src="/images/courtyard-amenities.webp"
                   alt="Kibo Residences rooftop infinity pool and private timber pavilion overlooking Nairobi at sunset"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[4/3] w-full object-cover lg:aspect-[3/4]"
                 />
               </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <h2 className="font-display text-4xl font-light text-[#F7F8FA] sm:text-5xl">
-                Everything residents need.
-              </h2>
-
-              <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
-                {AMENITIES.map((a) => (
-                  <div key={a.num} className="flex gap-4 py-4">
-                    <div>
-                      <h3 className="text-[15px] font-medium text-[#F7F8FA]">
-                        {a.title}
-                      </h3>
-                      <p className="mt-1 text-[13.5px] leading-relaxed text-[#A3B1C2]">{a.body}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+              <figcaption className="mt-3 flex justify-between gap-4 font-mono-tabular text-[12.5px] text-[#556274]">
+                <span>Rooftop pool</span>
+                <span>Westlands</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
