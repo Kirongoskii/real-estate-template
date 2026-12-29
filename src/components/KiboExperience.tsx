@@ -76,6 +76,7 @@ export default function KiboExperience() {
 
   // Quick finder & portfolio filters
   const [locationFilter, setLocationFilter] = useState<string>("All");
+  const [activeAreaIdx, setActiveAreaIdx] = useState<number>(0);
   const [bedroomFilter, setBedroomFilter] = useState<string>("All");
   const [budgetFilter, setBudgetFilter] = useState<string>("All");
   const [statusFilter, setStatusFilter] = useState<string>("All");
@@ -364,42 +365,37 @@ export default function KiboExperience() {
       {/* ARCHITECTURAL MONOGRAPH HERO */}
       <section
         id="top"
-        className="relative w-full bg-[#F4F3EF] pt-24 text-[#0F1F33]"
+        className="relative flex min-h-[96svh] w-full flex-col justify-between overflow-hidden bg-[#0B1523] text-[#F7F6F2]"
       >
-        <div className="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 lg:px-8 lg:pb-10">
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="text-[13px] font-semibold text-[#2E5278]">
-                Westlands · Karen · Lavington · Kilimani
-              </p>
-              <h1 className="mt-2 font-display text-[clamp(2.25rem,4.4vw,3.9rem)] leading-[1.04] font-normal tracking-[-0.02em] text-[#0F1F33]">
-                Apartments and garden villas across Nairobi&apos;s established neighbourhoods.
-              </h1>
-            </div>
-            <div className="lg:col-span-5 lg:pl-6">
-              <p className="text-[15px] leading-relaxed text-[#3D4E63]">
-                Two- to four-bedroom residences starting from{" "}
-                <span className="font-mono-tabular font-semibold text-[#0F1F33]">KSh 18.5M</span>, with a 0% interest 24-month developer payment plan.
-              </p>
-              <div className="mt-5">
-                <a
-                  href="#residences"
-                  className="inline-flex items-center gap-2.5 bg-[#0F1F33] px-6 py-3.5 text-[14px] font-semibold text-[#F7F8FA] transition hover:bg-[#1E3A5F]"
-                >
-                  Browse available homes
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-          </div>
+        <div className="pointer-events-none absolute inset-0">
+          <img
+            src="/images/hero-residence.webp"
+            alt="Kibo Residences monolithic limestone and glass twilight exterior in Nairobi"
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1523]/94 via-[#0B1523]/48 to-[#0B1523]/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1523]/80 via-[#0B1523]/30 to-transparent" />
+        </div>
 
-          <div className="mt-8 overflow-hidden bg-[#0F1F33]">
-            <div className="relative aspect-[16/7] min-h-[240px] w-full">
-              <img
-                src="/images/hero-residence.webp"
-                alt="Kibo Residences monolithic limestone and glass twilight exterior in Nairobi"
-                className="h-full w-full object-cover object-center"
-              />
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pb-10 pt-32 sm:px-6 lg:px-8 lg:pb-12">
+          <div className="max-w-4xl">
+            <p className="text-[13.5px] font-medium text-[#D9B675]">
+              Westlands · Karen · Lavington · Kilimani
+            </p>
+            <h1 className="mt-4 font-display text-[clamp(3.1rem,6.8vw,6.1rem)] leading-[0.93] font-normal tracking-[-0.03em] text-[#F7F6F2] drop-shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
+              Apartments and garden villas across Nairobi.
+            </h1>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <a
+                href="#residences"
+                className="inline-flex items-center gap-2.5 bg-[#F4EFE6] px-8 py-4 text-[15px] font-semibold text-[#0B1523] transition hover:bg-[#D9B675]"
+              >
+                Browse available homes
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <p className="text-[15px] text-[#F7F6F2]/80">
+                From KSh 18.5M · 0% interest 24-month developer plan
+              </p>
             </div>
           </div>
         </div>
@@ -508,6 +504,81 @@ export default function KiboExperience() {
       </section>
 
       {/* CHAPTER 02: CURATED PORTFOLIO & INTERACTIVE FLOOR PLAN DRAWER (WARM LIMESTONE) */}
+      
+      {/* TYPOGRAPHY-LED NEIGHBOURHOOD SELECTOR */}
+      <section className="border-y border-white/10 bg-[#0B1523] py-20 text-[#F7F6F2] lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="mb-6 font-mono-tabular text-[13px] text-[#D9B675]">Choose your Nairobi neighbourhood</p>
+          {(() => {
+            const areas = [
+              {
+                word: "WESTLANDS",
+                filter: "Westlands",
+                desc: "Glass-fronted sky apartments and duplex penthouses minutes from Riverside diplomatic offices and international dining.",
+                meta: "2 & 3 Bedroom · From KSh 21.5M",
+              },
+              {
+                word: "KAREN",
+                filter: "Karen",
+                desc: "Half-acre limestone garden villas bordered by indigenous forest canopies, private lap pools, and quiet cul-de-sacs.",
+                meta: "4 & 5 Bedroom Villas · From KSh 68M",
+              },
+              {
+                word: "LAVINGTON",
+                filter: "Lavington",
+                desc: "Low-density family residences tucked along tree-lined avenues close to Nairobi’s leading international schools.",
+                meta: "3 & 4 Bedroom · From KSh 28.5M",
+              },
+              {
+                word: "KILIMANI",
+                filter: "Kilimani",
+                desc: "High-yield investment apartments engineered with solar backup, borehole water, and concierge reception.",
+                meta: "2 Bedroom · From KSh 18.5M",
+              },
+            ];
+            const cur = areas[activeAreaIdx] ?? areas[0];
+            return (
+              <div className="grid items-end gap-10 lg:grid-cols-12">
+                <div className="flex flex-col items-start gap-1 lg:col-span-7" role="tablist" aria-label="Nairobi neighbourhoods">
+                  {areas.map((a, idx) => {
+                    const isSel = idx === activeAreaIdx;
+                    return (
+                      <button
+                        key={a.word}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSel}
+                        onClick={() => setActiveAreaIdx(idx)}
+                        className={
+                          "cursor-pointer text-left font-display text-[clamp(2.8rem,6.6vw,5.6rem)] leading-[0.94] tracking-[-0.03em] transition-colors " +
+                          (isSel ? "text-[#D9B675]" : "text-[#F7F6F2]/20 hover:text-[#F7F6F2]/60")
+                        }
+                      >
+                        {a.word}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="border-t border-white/15 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+                  <p className="text-[19px] leading-relaxed text-[#F7F6F2]/88">{cur.desc}</p>
+                  <p className="mt-4 font-mono-tabular text-[13px] text-[#D9B675]">{cur.meta}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLocationFilter(cur.filter);
+                      document.getElementById("residences")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="mt-7 inline-flex cursor-pointer items-center gap-2.5 bg-[#F4EFE6] px-7 py-3.5 text-[14px] font-semibold text-[#0B1523] transition hover:bg-[#D9B675]"
+                  >
+                    View {cur.word.toLowerCase()} homes <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      </section>
+
       <section
         id="residences"
         className="border-y border-[#0F1F33]/15 bg-[#F7F8FA] py-20 text-[#0F1F33] lg:py-28"
